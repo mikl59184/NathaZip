@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Natha Zip</title>
-<meta name="claude:search" content="Natha Zip, un jeu de casse-tête où l'on trace au doigt un seul chemin qui passe par toutes les cases d'une grille en reliant les numéros dans l'ordre, sans traverser les cloisons. Niveaux infinis, défi du jour, mode chrono de 3 minutes, indices, records, succès dont des succès inversés, thèmes de couleurs à débloquer, partage du résultat, un écran d'accueil, un écran de crédits et un journal des nouveautés. Grille bleue, chemin jaune par défaut.">
+<meta name="claude:search" content="Natha Zip, un jeu de casse-tête où l'on trace au doigt un seul chemin qui passe par toutes les cases d'une grille en reliant les numéros dans l'ordre, sans traverser les cloisons. Niveaux infinis jusqu'aux grilles 8×8, rectangulaires et expertes, défi du jour, chrono de 3 minutes, tutoriel, indices, sons, statistiques, succès dont des succès inversés, thèmes à débloquer, partage du résultat en image, paramètres, sauvegarde transférable, mode daltonien et page de confidentialité.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -13,6 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html.big body{font-size:18px}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -21,11 +22,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <body>
 <style>
 main{max-width:560px;margin:0 auto;min-height:100%;padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px}
-header{display:flex;align-items:center;gap:10px}
+header{display:flex;align-items:center;gap:8px}
 h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-weight:800;line-height:1}
 .logo{height:38px;width:auto}
-.trophy{display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:999px;padding:0 14px;height:44px;font-weight:500;font-variant-numeric:tabular-nums}
-.trophy svg{width:20px;height:20px;fill:var(--acc)}
+.pill{display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:999px;padding:0 14px;height:44px;font-weight:500;font-variant-numeric:tabular-nums}
+.pill.ic{padding:0;width:44px;justify-content:center}
+.pill svg{width:20px;height:20px;fill:var(--acc)}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--panel);border-radius:14px;padding:4px;gap:4px}
 .tabs button{min-height:40px;border-radius:10px;background:transparent;font-weight:500;font-size:15px;color:var(--soft)}
 .tabs button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
@@ -40,14 +42,16 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
 .nav span{font-weight:500;min-width:84px;text-align:center;padding:0 10px;font-variant-numeric:tabular-nums}
 .meta{display:flex;gap:16px;color:var(--soft);font-size:15px;flex-wrap:wrap}
 .meta b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.tag{background:var(--wall);color:#fff;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:500}
+.tag[hidden]{display:none}
 </style>
 <main>
 <header>
   <h1>Natha <svg class="logo" viewBox="0 0 112 64" role="img" aria-label="Zip"><title>Zip</title>
     <g fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H42L8 54H58V10H76V54M76 10H90a12 12 0 0 1 0 24H76"/></g>
     <circle cx="8" cy="10" r="8" fill="var(--dot)" stroke="var(--acc)" stroke-width="3"/><circle cx="76" cy="54" r="8" fill="var(--dot)" stroke="var(--acc)" stroke-width="3"/></svg></h1>
-  <button class="trophy" id="goHome" aria-label="Accueil" style="padding:0;width:44px;justify-content:center"><svg viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3L12 3Z"/></svg></button>
-  <button class="trophy" id="openA" aria-label="Succès et thèmes"><svg viewBox="0 0 24 24"><path d="M6 3h12v3h3v2a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V6h3V3Zm0 5H5a3 3 0 0 0 1.3 2.4A6 6 0 0 1 6 9V8Zm12 0v1a6 6 0 0 1-.3 1.4A3 3 0 0 0 19 8h-1Z"/></svg><span id="aCount">0</span></button>
+  <button class="pill ic" id="goHome" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3L12 3Z"/></svg></button>
+  <button class="pill" id="openA" aria-label="Succès et thèmes"><svg viewBox="0 0 24 24"><path d="M6 3h12v3h3v2a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V6h3V3Zm0 5H5a3 3 0 0 0 1.3 2.4A6 6 0 0 1 6 9V8Zm12 0v1a6 6 0 0 1-.3 1.4A3 3 0 0 0 19 8h-1Z"/></svg><span id="aCount">0</span></button>
 </header>
 <div class="tabs" role="group" aria-label="Mode de jeu">
   <button id="mLevels" aria-pressed="true">Niveaux</button>
@@ -58,11 +62,17 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
   <div id="time">00:00.0</div>
   <div class="nav"><button id="prev" aria-label="Niveau précédent">‹</button><span id="lvl">Niveau 1</span><button id="nextLv" aria-label="Niveau suivant">›</button></div>
 </div>
-<div class="meta"><span>Grille <b id="size">4×4</b></span><span><span id="bestL">Record</span> <b id="best">—</b></span><span>Indices <b id="hints">0</b></span></div>
+<div class="meta"><span>Grille <b id="size">4×4</b> <span class="tag" id="xTag" hidden>Expert</span></span><span><span id="bestL">Record</span> <b id="best">—</b></span><span>Indices <b id="hints">0</b></span></div>
 
 <style>
-.wrap{position:relative;width:100%;aspect-ratio:1;max-height:58vh;margin:0 auto;touch-action:none}
+.wrap{position:relative;width:100%;aspect-ratio:1;margin:0 auto;touch-action:none}
 #board{display:block;width:100%;height:100%;touch-action:none}
+#board.enter{animation:enter .35s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(12px) scale(.97)}}
+#board .head{transition:cx .07s linear,cy .07s linear}
+#board .num{transform-box:fill-box;transform-origin:center}
+#board .num.hit{animation:hit .35s ease-out}
+@keyframes hit{40%{transform:scale(1.25)}}
 .pulse{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 .win{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,var(--panel) 94%,transparent);border-radius:18px;text-align:center;padding:20px}
@@ -74,8 +84,10 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
 .btns button{font-weight:700;font-size:17px;padding:13px 22px;border-radius:999px;background:var(--btn)}
 .btns button.main{background:var(--acc);color:var(--onacc)}
-.hint{color:var(--soft);font-size:15px;text-align:center;margin:0;min-height:21px}
+.btns button.danger{background:var(--wall);color:#fff}
+.hint{color:var(--soft);font-size:15px;text-align:center;margin:0;min-height:42px;display:flex;align-items:center;justify-content:center}
 .hint.on{color:var(--acc);font-weight:500}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
 </style>
 <div class="wrap" id="wrap">
   <svg id="board" role="img" aria-label="Grille de jeu"></svg>
@@ -90,6 +102,8 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
 .tools button:disabled{opacity:.4;cursor:default}
 .tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .tools #hintB{background:var(--acc);color:var(--onacc)}
+.credBtn{align-self:center;background:transparent;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 12px}
+.links{display:flex;justify-content:center;gap:2px;flex-wrap:wrap}
 </style>
 <div class="tools">
   <button id="hintB"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>Indice</button>
@@ -97,10 +111,23 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
   <button id="reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Effacer</button>
   <button id="skip"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>Passer</button>
 </div>
-<div class="links"><button class="credBtn" id="openL">Nouveautés <span id="verTag"></span></button><button class="credBtn" id="openC">Crédits</button></div>
+<div class="links"><button class="credBtn" id="openS">Paramètres</button><button class="credBtn" id="openL">Nouveautés <span id="verTag"></span></button><button class="credBtn" id="openC">Crédits</button></div>
 </main>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
 <style>
+.sheet{position:fixed;inset:0;background:var(--bg);overflow-y:auto;display:none;z-index:5}
+.sheet.show{display:block}
+.sheet .in{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.sheet header{position:sticky;top:0;background:var(--bg);padding:6px 0 12px;z-index:1}
+.sheet h2{margin:0;flex:1;font-size:30px;line-height:1.05}
+.close{width:44px;height:44px;border-radius:50%;background:var(--panel);font-size:26px;line-height:1}
+.sum{color:var(--soft);margin:0 0 6px}
+.bar{height:8px;border-radius:99px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.sheet h3{font-size:17px;margin:24px 0 8px}
+.sheet p.txt{color:var(--soft);margin:8px 0;font-size:16px;line-height:1.55;user-select:text;-webkit-user-select:text}
+.sheet p.txt b{color:var(--ink);font-weight:500}
 #home{z-index:4;display:block}
 #home.hide{display:none}
 .hm{max-width:520px;margin:0 auto;min-height:100%;padding:24px 16px 32px;display:flex;flex-direction:column;gap:16px}
@@ -108,7 +135,7 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
 .hm .brand .logo{height:84px}
 .hm .brand h2{margin:0;font-size:48px;font-weight:800;line-height:1.05}
 .hm .brand p{margin:0;color:var(--soft);font-size:17px}
-.hm .art{width:min(64%,240px);margin:4px auto 0;display:block}
+.hm .art{width:min(60%,230px);margin:4px auto 0;display:block}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .stats div{background:var(--panel);border-radius:14px;padding:10px 4px}
 .stats b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -120,10 +147,11 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
 .mode b{font-size:18px}
 .mode small{color:var(--soft);font-size:14px}
 .mode small.ok{color:var(--acc);font-weight:500}
-.how{background:var(--panel);border-radius:16px;padding:14px 16px;color:var(--soft);font-size:15px}
-.how b{color:var(--ink);font-weight:500;display:block;margin-bottom:4px}
+.how{background:var(--panel);border-radius:16px;padding:14px 16px;color:var(--soft);font-size:15px;display:flex;flex-direction:column;gap:8px}
+.how b{color:var(--ink);font-weight:500}
 .how ol{margin:0;padding-inline-start:20px}
-.hlinks{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.how button{align-self:flex-start;background:var(--btn);border-radius:999px;padding:10px 16px;font-weight:500;color:var(--ink)}
+.hlinks{display:flex;justify-content:center;gap:0;flex-wrap:wrap}
 </style>
 <div class="sheet" id="home" role="dialog" aria-label="Accueil">
   <div class="hm">
@@ -145,14 +173,99 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
       <button class="mode" id="hDaily"><b>Défi du jour</b><small id="hDailyS">À relever</small></button>
       <button class="mode" id="hRush"><b>Chrono 3 min</b><small id="hRushS">Record : 0 grille</small></button>
     </div>
-    <div class="how"><b>Comment jouer</b><ol><li>Pose le doigt sur le 1 et glisse.</li><li>Passe par les numéros dans l'ordre.</li><li>Remplis toutes les cases sans traverser les cloisons.</li></ol></div>
-    <div class="hlinks"><button class="credBtn" id="hA">Succès et thèmes</button><button class="credBtn" id="hL">Nouveautés</button><button class="credBtn" id="hC">Crédits</button></div>
+    <div class="how"><b>Comment jouer</b><ol><li>Pose le doigt sur le 1 et glisse.</li><li>Passe par les numéros dans l'ordre.</li><li>Remplis toutes les cases sans traverser les cloisons.</li></ol><button id="hTuto">Lancer le tutoriel</button></div>
+    <div class="hlinks"><button class="credBtn" id="hA">Succès et thèmes</button><button class="credBtn" id="hStat">Statistiques</button><button class="credBtn" id="hS">Paramètres</button><button class="credBtn" id="hL">Nouveautés</button><button class="credBtn" id="hC">Crédits</button></div>
   </div>
 </div>
 
 <style>
-.credBtn{align-self:center;background:transparent;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 16px}
-.links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.th{border-radius:14px;padding:10px;text-align:start;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;border:3px solid transparent}
+.th[aria-pressed=true]{border-color:var(--ink)}
+.th:disabled{cursor:default;filter:grayscale(.7);opacity:.6}
+.th i{display:flex;gap:4px}.th i b{width:16px;height:16px;border-radius:50%}
+.th span{font-weight:500;font-size:15px}
+.th small{font-size:13px;opacity:.85}
+.ach{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--soft) 18%,transparent)}
+.badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--soft)}
+.badge svg{width:22px;height:22px;fill:currentColor}
+.ach.got .badge{background:var(--acc);color:var(--onacc)}
+.ach.inv.got .badge{background:var(--wall);color:#fff}
+.ach b{display:block;font-weight:500}
+.ach small{display:block;color:var(--soft);font-size:14px}
+.ach .bar{margin-top:6px;height:6px}
+.ach:not(.got) b{color:var(--soft)}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-label="Succès et thèmes">
+  <div class="in">
+    <header style="display:flex;align-items:center"><h2>Succès</h2><button class="close" id="closeA" aria-label="Fermer">×</button></header>
+    <p class="sum" id="aSum"></p>
+    <div class="bar"><i id="aBar" style="width:0"></i></div>
+    <h3>Thèmes</h3>
+    <div class="themes" id="tList"></div>
+    <div id="aList"></div>
+  </div>
+</div>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpis div{background:var(--panel);border-radius:14px;padding:12px 14px}
+.kpis b{display:block;font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpis small{color:var(--soft);font-size:14px}
+.sz{display:grid;grid-template-columns:86px minmax(0,1fr) 72px;gap:10px;align-items:center;padding:7px 0;font-size:15px}
+.sz .lab{font-weight:500}
+.sz .lab small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.sz .track{height:14px;background:var(--panel);border-radius:99px;overflow:hidden}
+.sz .track i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.sz .val{text-align:end;font-variant-numeric:tabular-nums}
+.spark{display:flex;align-items:flex-end;gap:3px;height:110px;background:var(--panel);border-radius:14px;padding:10px}
+.spark i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:3px}
+.spark i.h{background:var(--wall)}
+.empty{color:var(--soft);font-size:15px;background:var(--panel);border-radius:14px;padding:14px}
+.legend{color:var(--soft);font-size:13px;margin-top:6px}
+</style>
+<div class="sheet" id="stats" role="dialog" aria-label="Statistiques">
+  <div class="in">
+    <header style="display:flex;align-items:center"><h2>Statistiques</h2><button class="close" id="closeT" aria-label="Fermer">×</button></header>
+    <div id="statBody"></div>
+  </div>
+</div>
+
+<style>
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--soft) 18%,transparent)}
+.set b{font-weight:500;display:block}
+.set small{color:var(--soft);font-size:14px}
+.sw{width:56px;height:32px;border-radius:99px;background:var(--panel);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--soft);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--acc)}
+.sw[aria-checked=true]::after{transform:translateX(24px);background:var(--onacc)}
+.act{background:var(--btn);border-radius:12px;padding:12px 16px;font-weight:500;margin:6px 8px 0 0}
+.act.danger{background:var(--wall);color:#fff}
+.code{width:100%;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:0;padding:12px;min-height:84px;resize:vertical;margin-top:8px;user-select:text;-webkit-user-select:text;background:#fff;color:#111}
+</style>
+<div class="sheet" id="settings" role="dialog" aria-label="Paramètres">
+  <div class="in">
+    <header style="display:flex;align-items:center"><h2>Paramètres</h2><button class="close" id="closeS" aria-label="Fermer">×</button></header>
+    <div class="set"><div><b>Sons</b><small>Clic à chaque case, jingle de victoire</small></div><button class="sw" role="switch" data-k="sound" aria-label="Sons"></button></div>
+    <div class="set"><div><b>Vibrations</b><small>Petite vibration sur les numéros et à la victoire</small></div><button class="sw" role="switch" data-k="vib" aria-label="Vibrations"></button></div>
+    <div class="set"><div><b>Mode daltonien</b><small>Cloisons rayées, plus faciles à repérer</small></div><button class="sw" role="switch" data-k="cb" aria-label="Mode daltonien"></button></div>
+    <div class="set"><div><b>Gros chiffres</b><small>Numéros et textes plus grands</small></div><button class="sw" role="switch" data-k="big" aria-label="Gros chiffres"></button></div>
+    <div class="set"><div><b>Thème</b><small id="themeName">Classique</small></div><button class="act" id="sTheme" style="margin:0">Changer</button></div>
+    <h3>Tutoriel</h3>
+    <button class="act" id="sTuto">Revoir le tutoriel</button>
+    <h3>Sauvegarde</h3>
+    <p class="txt">Ta progression reste sur cet appareil. Pour la retrouver ailleurs, copie ton code ici puis colle-le sur l'autre appareil.</p>
+    <button class="act" id="sExport">Afficher mon code</button>
+    <textarea class="code" id="sCode" placeholder="Colle ici un code de sauvegarde" aria-label="Code de sauvegarde"></textarea>
+    <button class="act" id="sCopy">Copier le code</button><button class="act" id="sImport">Restaurer ce code</button>
+    <h3>Remise à zéro</h3>
+    <button class="act danger" id="sReset">Effacer toute ma progression</button>
+    <h3>À propos</h3>
+    <button class="act" id="sPriv">Confidentialité</button>
+  </div>
+</div>
+
+<style>
 .log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .log li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--soft) 18%,transparent)}
 .log .v{font-weight:800;font-size:20px;color:var(--acc);font-variant-numeric:tabular-nums}
@@ -170,6 +283,12 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
 .cred .copy{margin-top:10px;background:var(--btn);border-radius:999px;padding:10px 18px;font-weight:500;font-size:15px}
 .cred .thanks{color:var(--soft);margin-top:28px;font-size:15px;max-width:34ch}
 </style>
+<div class="sheet" id="changes" role="dialog" aria-label="Nouveautés">
+  <div class="in">
+    <header style="display:flex;align-items:center"><h2>Nouveautés</h2><button class="close" id="closeL" aria-label="Fermer">×</button></header>
+    <ul class="log" id="logList"></ul>
+  </div>
+</div>
 <div class="sheet" id="credits" role="dialog" aria-label="Crédits">
   <div class="in">
     <header style="display:flex;align-items:center"><h2>Crédits</h2><button class="close" id="closeC" aria-label="Fermer">×</button></header>
@@ -185,106 +304,97 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
         <div><dt>Contact</dt><dd><a href="mailto:mikl59184@gmail.com">mikl59184@gmail.com</a></dd><button class="copy" id="copyMail">Copier l'adresse</button></div>
       </dl>
       <p class="thanks">Merci de jouer ! Une idée, un bug, un record à partager : écris-moi.</p>
+      <button class="credBtn" id="cPriv">Confidentialité</button>
     </div>
+  </div>
+</div>
+<div class="sheet" id="privacy" role="dialog" aria-label="Confidentialité">
+  <div class="in">
+    <header style="display:flex;align-items:center"><h2>Confidentialité</h2><button class="close" id="closeP" aria-label="Fermer">×</button></header>
+    <p class="txt"><b>En bref : Natha Zip ne collecte aucune donnée personnelle.</b></p>
+    <h3>Ce qui est enregistré</h3>
+    <p class="txt">Ta progression (niveaux, records, succès, statistiques, réglages) est enregistrée uniquement dans le navigateur de ton appareil. Elle n'est envoyée nulle part. Effacer les données du navigateur, ou le bouton « Effacer toute ma progression », la supprime.</p>
+    <h3>Ce qui n'existe pas</h3>
+    <p class="txt">Pas de compte, pas de publicité, pas de mesure d'audience, pas de cookies de suivi, pas de serveur de jeu.</p>
+    <h3>Services extérieurs</h3>
+    <p class="txt">La police d'écriture Rubik est chargée depuis Google Fonts. À cette occasion, ton navigateur contacte les serveurs de Google, qui reçoivent ton adresse IP, comme pour tout site qui utilise ce service.</p>
+    <h3>Partage</h3>
+    <p class="txt">Quand tu partages un résultat, c'est toi qui choisis l'appli et les destinataires. Le jeu n'envoie rien de lui-même.</p>
+    <h3>Contact</h3>
+    <p class="txt">Pour toute question : mikl59184@gmail.com</p>
   </div>
 </div>
 
 <style>
-.sheet{position:fixed;inset:0;background:var(--bg);overflow-y:auto;display:none;z-index:5}
-.sheet.show{display:block}
-.sheet .in{max-width:560px;margin:0 auto;padding:16px 16px 40px}
-.sheet header{position:sticky;top:0;background:var(--bg);padding:6px 0 12px;z-index:1}
-.sheet h2{margin:0;flex:1;font-size:30px;line-height:1.05}
-.close{width:44px;height:44px;border-radius:50%;background:var(--panel);font-size:26px;line-height:1}
-.sum{color:var(--soft);margin:0 0 6px}
-.bar{height:8px;border-radius:99px;background:var(--panel);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
-.sheet h3{font-size:17px;margin:22px 0 8px}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
-.th{border-radius:14px;padding:10px;text-align:start;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;border:3px solid transparent}
-.th[aria-pressed=true]{border-color:var(--ink)}
-.th:disabled{cursor:default;filter:grayscale(.7);opacity:.6}
-.th i{display:flex;gap:4px}.th i b{width:16px;height:16px;border-radius:50%}
-.th span{font-weight:500;font-size:15px}
-.th small{font-size:13px;opacity:.85}
-.ach{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--soft) 18%,transparent)}
-.badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--soft)}
-.badge svg{width:22px;height:22px;fill:currentColor}
-.ach.got .badge{background:var(--acc);color:var(--onacc)}
-.ach.inv.got .badge{background:var(--wall);color:#fff}
-.ach b{display:block;font-weight:500}
-.ach small{display:block;color:var(--soft);font-size:14px}
-.ach .bar{margin-top:6px;height:6px}
-.ach:not(.got) b{color:var(--soft)}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:8}
+.modal.show{display:flex}
+.modal .box{background:var(--panel);border-radius:18px;padding:18px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto}
+.modal .box b{font-size:19px}
+.modal .box p{margin:0;color:var(--soft)}
+.modal .box img{width:100%;border-radius:12px;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+.modal .btns{margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--acc);color:var(--onacc);padding:12px 18px;border-radius:16px;font-weight:500;box-shadow:0 8px 30px #0006;transition:transform .3s,visibility .3s;z-index:9;max-width:calc(100% - 32px);text-align:center;visibility:hidden}
 .toast.show{transform:translate(-50%,0);visibility:visible}
-.share{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:8}
-.share.show{display:flex}
-.share div{background:var(--panel);border-radius:18px;padding:18px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px}
-.share textarea{font:16px/1.4 Rubik,system-ui,sans-serif;border-radius:12px;border:0;padding:12px;min-height:96px;resize:none;user-select:text;-webkit-user-select:text}
 </style>
-<div class="sheet" id="sheet" role="dialog" aria-label="Succès et thèmes">
-  <div class="in">
-    <header style="display:flex;align-items:center"><h2>Succès</h2><button class="close" id="closeA" aria-label="Fermer">×</button></header>
-    <p class="sum" id="aSum"></p>
-    <div class="bar"><i id="aBar" style="width:0"></i></div>
-    <h3>Thèmes</h3>
-    <div class="themes" id="tList"></div>
-    <div id="aList"></div>
-  </div>
-</div>
-<div class="sheet" id="changes" role="dialog" aria-label="Nouveautés">
-  <div class="in">
-    <header style="display:flex;align-items:center"><h2>Nouveautés</h2><button class="close" id="closeL" aria-label="Fermer">×</button></header>
-    <ul class="log" id="logList"></ul>
-  </div>
-</div>
-<div class="share" id="share" role="dialog" aria-label="Partager">
-  <div><b>Copie ce texte et envoie-le</b><textarea id="shareT" readonly></textarea><div class="btns" style="margin:0;padding:0;background:none"><button class="main" id="shareOk">Fermer</button></div></div>
-</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 const $ = id => document.getElementById(id);
 const KEY = "zip-chemin-v1";
+const VERSION = "3.0";
 
 // ---- Puzzles: a Hamiltonian path (backbite moves from a snake), numbers along it, walls off it ----
 const dice = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
-const sizeOf = lv => lv <= 3 ? 4 : lv <= 10 ? 5 : lv <= 25 ? 6 : 7;
 function edge(a, b) { return a < b ? a + "-" + b : b + "-" + a; }
-function gen(seed, n, wlv) {
-  const r = dice(seed);
-  for (let w = 0; w < 7; w++) r();
+function gen(seed, w, h, wlv, expert) {
+  const r = dice(seed), N = w * h, m = (w + h) / 2;
+  for (let k = 0; k < 7; k++) r();
   let p = [];
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) p.push(y * n + (y % 2 ? n - 1 - x : x));
-  const nb = c => { const x = c % n, y = (c / n) | 0, o = []; if (x > 0) o.push(c - 1); if (x < n - 1) o.push(c + 1); if (y > 0) o.push(c - n); if (y < n - 1) o.push(c + n); return o; };
-  for (let k = 0; k < n * n * 60; k++) {
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) p.push(y * w + (y % 2 ? w - 1 - x : x));
+  const nb = c => { const x = c % w, y = (c / w) | 0, o = []; if (x > 0) o.push(c - 1); if (x < w - 1) o.push(c + 1); if (y > 0) o.push(c - w); if (y < h - 1) o.push(c + w); return o; };
+  for (let k = 0; k < N * 60; k++) {
     if (r() < 0.5) p.reverse();
     const o = nb(p[p.length - 1]), i = p.indexOf(o[Math.floor(r() * o.length)]);
     if (i === p.length - 2) continue;
     p = p.slice(0, i + 1).concat(p.slice(i + 1).reverse());
   }
-  const K = n + Math.floor(r() * 3), idx = new Set([0, p.length - 1]);
+  const K = expert ? 2 : Math.round(m) + Math.floor(r() * 3), idx = new Set([0, p.length - 1]);
   while (idx.size < K) idx.add(1 + Math.floor(r() * (p.length - 2)));
   const num = {};
-  [...idx].sort((a, b) => a - b).forEach((j, m) => num[p[j]] = m + 1);
+  [...idx].sort((a, b) => a - b).forEach((j, k) => num[p[j]] = k + 1);
   const used = new Set(), free = [], walls = new Set();
   for (let j = 1; j < p.length; j++) used.add(edge(p[j - 1], p[j]));
-  for (let c = 0; c < n * n; c++) for (const d of nb(c)) if (d > c && !used.has(edge(c, d))) free.push(edge(c, d));
-  const W = wlv <= 2 ? 0 : Math.min(free.length, Math.round(n * 0.6 + r() * n * 0.8 + Math.min(wlv, 40) / 10));
+  for (let c = 0; c < N; c++) for (const d of nb(c)) if (d > c && !used.has(edge(c, d))) free.push(edge(c, d));
+  const W = wlv <= 2 ? 0 : Math.min(free.length, Math.round(m * 0.6 + r() * m * 0.8 + Math.min(wlv, 40) / 10) + (expert ? 3 : 0));
   while (walls.size < W) walls.add(free[Math.floor(r() * free.length)]);
-  const links = Array.from({ length: n * n }, (_, c) => nb(c).filter(d => !walls.has(edge(c, d))));
-  return { n, num, start: p[0], last: K, walls, sol: p, links };
+  const links = Array.from({ length: N }, (_, c) => nb(c).filter(d => !walls.has(edge(c, d))));
+  return { w, h, N, num, start: p[0], last: K, walls, sol: p, links, expert: !!expert };
 }
-const levelPuzzle = lv => { const n = sizeOf(lv); return gen((lv * 7919 + n * 104729 + 17) % 2147483646 + 1, n, lv); };
+// Levels 1-40 are unchanged since 1.0; from 41 on, bigger, rectangular and expert grids take turns.
+function shapeOf(lv) {
+  if (lv <= 40) { const n = lv <= 3 ? 4 : lv <= 10 ? 5 : lv <= 25 ? 6 : 7; return [n, n, 0]; }
+  const A = [[7, 7, 0], [6, 8, 0], [8, 8, 0], [7, 7, 1], [7, 9, 0]], B = [[8, 8, 0], [7, 9, 0], [8, 8, 1], [6, 9, 0], [8, 9, 1]];
+  return (lv <= 80 ? A : B)[(lv - 41) % 5];
+}
+function levelPuzzle(lv) {
+  const [w, h, x] = shapeOf(lv), seed = lv <= 40 ? lv * 7919 + w * 104729 + 17 : lv * 7919 + w * h * 104729 + 17;
+  return gen(seed % 2147483646 + 1, w, h, lv, x);
+}
 const dayNum = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
-const dailyPuzzle = () => gen((dayNum() * 48271) % 2147483646 + 1, 6, 20);
-const rushPuzzle = k => gen(1 + Math.floor(Math.random() * 2147483645), k < 3 ? 4 : 5, k < 3 ? 0 : 6);
+const dailyPuzzle = () => gen((dayNum() * 48271) % 2147483646 + 1, 6, 6, 20, 0);
+const rushPuzzle = k => { const n = k < 3 ? 4 : 5; return gen(1 + Math.floor(Math.random() * 2147483645), n, n, k < 3 ? 0 : 6, 0); };
+// The tutorial: a fixed 3×3 grid with one wall.
+function tutoPuzzle() {
+  const w = 3, h = 3, sol = [0, 1, 2, 5, 4, 3, 6, 7, 8], walls = new Set(["4-7"]);
+  const nb = c => { const x = c % w, y = (c / w) | 0, o = []; if (x > 0) o.push(c - 1); if (x < w - 1) o.push(c + 1); if (y > 0) o.push(c - w); if (y < h - 1) o.push(c + w); return o; };
+  return { w, h, N: 9, num: { 0: 1, 2: 2, 8: 3 }, start: 0, last: 3, walls, sol, links: Array.from({ length: 9 }, (_, c) => nb(c).filter(d => !walls.has(edge(c, d)))), expert: false };
+}
 
 // Can this start of a path still be finished? Depth-first search with pruning, on a budget.
 function solve(pre) {
-  const N = Z.n * Z.n, L = Z.links, vis = new Uint8Array(N), out = pre.slice();
+  const N = Z.N, L = Z.links, vis = new Uint8Array(N), out = pre.slice();
   pre.forEach(c => vis[c] = 1);
   let need = pre.filter(c => Z.num[c]).length + 1, budget = 60000;
   const alive = () => {
@@ -317,11 +427,16 @@ function solve(pre) {
 // ---- Saved state ----
 let save = {};
 try { save = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
-const ST0 = { hints: 0, skips: 0, records: 0, noHint: 0, play: 0, streak: 0, last: "", solves: 0, daily: 0, rushBest: 0, shares: 0, fastRun: 0, dayDate: "", dayCount: 0, wrong: 0 };
-const fix = () => { save = Object.assign({ lv: 1, unlocked: 1, best: {}, ach: {}, daily: {}, theme: "classic", mode: "levels" }, save); save.st = Object.assign({}, ST0, save.st || {}); };
+const ST0 = { hints: 0, skips: 0, records: 0, noHint: 0, play: 0, streak: 0, last: "", solves: 0, daily: 0, rushBest: 0, rushRuns: 0, shares: 0, fastRun: 0, dayDate: "", dayCount: 0, wrong: 0 };
+const fix = () => {
+  save = Object.assign({ lv: 1, unlocked: 1, best: {}, ach: {}, daily: {}, theme: "classic", mode: "levels", hist: [] }, save);
+  save.st = Object.assign({}, ST0, save.st || {});
+  save.set = Object.assign({ sound: true, vib: true, cb: false, big: false }, save.set || {});
+  if (save.tuto === undefined) save.tuto = Object.keys(save.best).length > 0;
+};
 fix();
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
-let Z, path = [], t0 = 0, tEnd = 0, done = false, drawing = false, Lv = {}, mode = "levels", rush = { on: false, end: 0, count: 0 }, lastShare = "";
+let Z, path = [], t0 = 0, tEnd = 0, done = false, drawing = false, Lv = {}, mode = "levels", rush = { on: false, end: 0, count: 0, hints: 0 };
 
 const fmt = ms => { const t = Math.max(0, ms), m = Math.floor(t / 60000), s = Math.floor(t / 1000) % 60, d = Math.floor(t / 100) % 10; return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + "." + d; };
 const seen = () => path.filter(c => Z.num[c]).length;
@@ -330,8 +445,50 @@ const canAdd = c => { if (path.includes(c)) return false; if (!adj(c, path[path.
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
 const dayLabel = long => new Date().toLocaleDateString("fr-FR", long ? { weekday: "long", day: "numeric", month: "long" } : { day: "numeric", month: "short" });
 const plural = (k, w) => k + " " + w + (k > 1 ? "s" : "");
+const sizeLabel = z => z.w + "×" + z.h;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// ---- Themes ----
+// ---- Sound and vibration ----
+let AC = null;
+function audio() {
+  if (!save.set.sound) return null;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; } catch (e) { return null; }
+}
+function tone(f, dur, type, vol, when) {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + (when || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type || "sine"; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.03);
+}
+const sfx = {
+  step: () => tone(480 + Math.min(path.length, 70) * 7, 0.05, "triangle", 0.035),
+  num: () => { tone(660, 0.09, "sine", 0.07); tone(990, 0.13, "sine", 0.05, 0.06); },
+  back: () => tone(280, 0.05, "triangle", 0.025),
+  hint: () => { tone(880, 0.1, "sine", 0.05); tone(1320, 0.15, "sine", 0.035, 0.08); },
+  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.2, "sine", 0.07, i * 0.09)),
+  ach: () => [784, 988, 1175].forEach((f, i) => tone(f, 0.16, "triangle", 0.05, i * 0.07)),
+};
+const buzz = ms => { if (save.set.vib) try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+// ---- Confetti ----
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("confetti"), x = c.getContext("2d"), W = c.width = innerWidth * devicePixelRatio, H = c.height = innerHeight * devicePixelRatio;
+  const cs = getComputedStyle(document.documentElement), cols = [cs.getPropertyValue("--acc").trim() || "#F6DA6F", "#ffffff", cs.getPropertyValue("--wall").trim() || "#FF5C4D", "#8CF0FF"];
+  const ps = Array.from({ length: 140 }, () => ({ x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.45, vx: (Math.random() - 0.5) * 26 * devicePixelRatio, vy: (-Math.random() * 22 - 8) * devicePixelRatio, s: (5 + Math.random() * 6) * devicePixelRatio, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: cols[(Math.random() * cols.length) | 0] }));
+  const t0c = performance.now();
+  const step = now => {
+    const k = (now - t0c) / 1600;
+    x.clearRect(0, 0, W, H);
+    if (k >= 1) return;
+    for (const p of ps) { p.vy += 0.9 * devicePixelRatio; p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.r += p.vr; x.save(); x.globalAlpha = 1 - k; x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.66); x.restore(); }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ---- Themes and display settings ----
 const THEMES = [
   { id: "classic", name: "Classique", need: 0, v: {} },
   { id: "mint", name: "Menthe", need: 3, v: { bg: "light-dark(#0E8A6A,#073A2D)", cell: "light-dark(#2FA584,#135A47)", on: "light-dark(#52BB9A,#1F7058)", acc: "#FFE36E", dot: "#063A2C", panel: "light-dark(#0A6E54,#052A20)", btn: "light-dark(#239977,#0F4E3E)", wall: "#FF5C8A", soft: "light-dark(#D3F1E6,#A9D8C7)", onacc: "#063A2C" } },
@@ -343,6 +500,18 @@ const THEMES = [
 function applyTheme(id) {
   const t = THEMES.find(x => x.id === id) || THEMES[0], st = document.documentElement.style;
   for (const k of ["bg", "cell", "on", "acc", "dot", "panel", "btn", "wall", "soft", "onacc"]) { if (t.v[k]) st.setProperty("--" + k, t.v[k]); else st.removeProperty("--" + k); }
+  $("themeName").textContent = t.name;
+}
+function applySet() {
+  document.documentElement.classList.toggle("big", !!save.set.big);
+  document.querySelectorAll(".sw").forEach(b => b.setAttribute("aria-checked", !!save.set[b.dataset.k]));
+}
+// Resolved colours of the current theme, for drawing on a canvas.
+function colors() {
+  const probe = document.createElement("i"), out = {};
+  document.body.appendChild(probe);
+  for (const k of ["bg", "cell", "on", "acc", "dot", "panel", "wall", "soft"]) { probe.style.color = "var(--" + k + ")"; out[k] = getComputedStyle(probe).color; }
+  probe.remove(); return out;
 }
 
 // ---- Achievements ----
@@ -387,6 +556,8 @@ const A = [
     ["nh50", "Pur esprit", "Réussir 50 niveaux d'affilée sans indice", () => [save.st.noHint, 50]],
     ["walls", "Passe-muraille", "Finir une grille 7×7 avec cloisons sans indice", null, e => e.n >= 7 && e.hints === 0],
     ["cold", "Sang-froid", "Finir une grille 7×7 sans retour en arrière ni indice", null, e => e.n >= 7 && e.backs === 0 && e.hints === 0],
+    ["xpert", "Œil d'expert", "Finir un niveau expert (seulement le premier et le dernier numéro)", null, e => e.x],
+    ["huge", "Grand format", "Finir une grille de 64 cases ou plus", null, e => e.cells >= 64],
   ]],
   ["Régularité", [
     ["d3", "Habitué", "Jouer 3 jours de suite", () => [save.st.streak, 3]],
@@ -421,16 +592,18 @@ function toast(text) {
   next();
 }
 function grant(id) {
-  if (save.ach[id]) return;
+  if (save.ach[id] || mode === "tuto") return;
   const a = ALL.find(x => x.id === id); if (!a) return;
   const before = got();
   save.ach[id] = Date.now(); store();
   toast((a.inv ? "Succès inversé : " : "Succès débloqué : ") + a.t);
+  setTimeout(sfx.ach, 500);
   const th = THEMES.find(t => t.need > before && t.need <= got());
   if (th) toast("Nouveau thème : " + th.name);
   $("aCount").textContent = got();
 }
 function check(e) {
+  if (mode === "tuto") return;
   for (const a of ALL) {
     if (save.ach[a.id]) continue;
     if (a.p) { const [c, g] = a.p(); if (c >= g) grant(a.id); }
@@ -439,7 +612,6 @@ function check(e) {
 }
 const CUP = '<svg viewBox="0 0 24 24"><path d="M6 3h12v3h3v2a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V6h3V3Z"/></svg>';
 const SNAIL = '<svg viewBox="0 0 24 24"><path d="M13 5a7 7 0 0 1 7 7c0 3-2 5-4 5H4a2 2 0 0 1 0-4h2.1A7 7 0 0 1 13 5Zm0 3a4 4 0 0 0-4 4 2.5 2.5 0 0 0 5 0 1 1 0 0 0-1-1 1 1 0 0 1 0-2 3 3 0 0 1 3 3 4 4 0 0 1-1 2.6A4 4 0 0 0 13 8Z"/></svg>';
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const swatch = t => { const v = Object.assign({ bg: "#2046B4", cell: "#4665C1", acc: "#F6DA6F", wall: "#FF5C4D" }, t.v); return [v.bg, v.cell, v.acc, v.wall]; };
 function renderA() {
   $("aSum").textContent = got() + " sur " + ALL.length + " succès · " + plural(solvedCount(), "niveau") + " réussi" + (solvedCount() > 1 ? "s" : "");
@@ -455,68 +627,107 @@ function renderA() {
     return '<div class="ach' + (on ? " got" : "") + (a.inv ? " inv" : "") + '"><div class="badge">' + (a.inv ? SNAIL : CUP) + "</div><div><b>" + esc(a.t) + "</b><small>" + esc(a.d) + (on ? " · obtenu le " + new Date(save.ach[a.id]).toLocaleDateString("fr-FR") : "") + "</small>" + bar + "</div></div>";
   }).join("")).join("");
 }
-$("tList").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b || b.disabled) return; save.theme = b.dataset.t; store(); applyTheme(save.theme); renderA(); });
-$("openA").onclick = () => { renderA(); $("sheet").classList.add("show"); };
-$("closeA").onclick = () => $("sheet").classList.remove("show");
-// ---- Changelog (newest first) ----
-const LOG = [
-  ["2.4", "20 déc. 2026", "Écran d'accueil", ["Écran d'accueil : reprendre son niveau, défi du jour, chrono 3 min", "Tes chiffres en un coup d'œil : niveaux réussis, succès, jours de suite", "Règles du jeu en 3 lignes", "Bouton maison pour revenir à l'accueil"]],
-  ["2.3", "20 déc. 2026", "Plus de triche", ["Le niveau suivant s'ouvre seulement une fois le niveau réussi", "Le bouton Passer ne reste qu'en Chrono 3 min", "Succès de records et de niveaux passés retirés", "10 nouveaux succès (48 au total), dont 3 succès inversés"]],
-  ["2.2", "20 déc. 2026", "Crédits et nouveautés", ["Écran de crédits avec contact", "Journal des nouveautés"]],
-  ["2.1", "20 déc. 2026", "Nouveaux modes", ["Défi du jour : la même grille 6×6 pour tout le monde", "Chrono 3 min : le plus de grilles possible", "Thèmes Menthe, Corail, Raisin, Néon et Or à débloquer", "Bouton Partager mon résultat", "9 nouveaux succès (42 au total)"]],
-  ["2.0", "20 déc. 2026", "Natha Zip", ["Nouveau nom : Natha Zip", "Indice : retour au dernier bon déplacement, ou direction suivante", "Nombre d'indices affiché en fin de niveau", "33 succès, dont des succès inversés"]],
-  ["1.2", "20 déc. 2026", "Cloisons plus visibles", ["Cloisons rouge corail, plus épaisses"]],
-  ["1.1", "20 déc. 2026", "Logo et cloisons", ["Logo ZIP en un seul trait", "Cloisons infranchissables à partir du niveau 3"]],
-  ["1.0", "20 déc. 2026", "Tracé au doigt", ["Tracé en glissant le doigt", "Niveaux infinis, de 4×4 à 7×7", "Chrono et record par niveau", "Annuler, Effacer, Passer"]],
-  ["0.1", "19 déc. 2026", "Le widget", ["Première version en widget pour l'écran d'accueil Android"]],
-];
-$("verTag").textContent = "v" + LOG[0][0];
-$("verC").textContent = "v" + LOG[0][0] + " · " + LOG[0][1];
-$("logList").innerHTML = LOG.map(([v, d, t, items]) => '<li><div class="v">v' + esc(v) + '<span class="d">' + esc(d) + "</span></div><div><h4>" + esc(t) + "</h4><ul>" + items.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul></div></li>").join("");
-$("openL").onclick = () => $("changes").classList.add("show");
-$("closeL").onclick = () => $("changes").classList.remove("show");
-$("openC").onclick = () => $("credits").classList.add("show");
+$("tList").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b || b.disabled) return; save.theme = b.dataset.t; store(); applyTheme(save.theme); renderA(); homeArt(); });
 
-// ---- Home screen ----
-function homeArt() {
-  const z = gen(424242, 4, 0), n = z.n, s = $("homeArt"), c = i => [(i % n) * 100 + 50, ((i / n) | 0) * 100 + 50];
-  let h = "";
-  for (let i = 0; i < n * n; i++) h += `<rect x="${(i % n) * 100 + 4}" y="${((i / n) | 0) * 100 + 4}" width="92" height="92" rx="16" fill="var(--on)"/>`;
-  h += `<polyline points="${z.sol.map(i => c(i).join(",")).join(" ")}" fill="none" stroke="var(--acc)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>`;
-  for (const k in z.num) { const [x, y] = c(+k); h += `<circle cx="${x}" cy="${y}" r="31" fill="var(--dot)"/><text x="${x}" y="${y + 12}" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Rubik,system-ui,sans-serif">${z.num[k]}</text>`; }
-  s.setAttribute("viewBox", `0 0 ${n * 100} ${n * 100}`); s.innerHTML = h;
+// ---- Sheets ----
+const open = id => { $(id).classList.add("show"); $(id).scrollTop = 0; };
+const shut = id => $(id).classList.remove("show");
+$("openA").onclick = () => { renderA(); open("sheet"); };
+$("closeA").onclick = () => shut("sheet");
+for (const [b, s] of [["openS", "settings"], ["openL", "changes"], ["openC", "credits"]]) $(b).onclick = () => open(s);
+for (const [b, s] of [["closeS", "settings"], ["closeL", "changes"], ["closeC", "credits"], ["closeP", "privacy"], ["closeT", "stats"]]) $(b).onclick = () => shut(s);
+$("sPriv").onclick = $("cPriv").onclick = () => open("privacy");
+$("sTheme").onclick = () => { renderA(); open("sheet"); };
+$("copyMail").onclick = () => copy("mikl59184@gmail.com", "Adresse copiée");
+function copy(text, ok) {
+  try { navigator.clipboard.writeText(text).then(() => toast(ok), () => toast("Copie impossible : sélectionne le texte à la main")); } catch (e) { toast("Copie impossible : sélectionne le texte à la main"); }
 }
-function showHome() {
-  rush.on = false; drawing = false;
-  $("hSolved").textContent = solvedCount();
-  $("hAch").textContent = got() + "/" + ALL.length;
-  $("hStreak").textContent = save.st.streak || 1;
-  $("hLv").textContent = "Niveau " + save.lv;
-  const r = save.daily[today()];
-  $("hDailyS").textContent = r ? "Réussi en " + fmt(r.ms) : "À relever aujourd'hui";
-  $("hDailyS").classList.toggle("ok", !!r);
-  $("hRushS").textContent = "Record : " + plural(save.st.rushBest, "grille");
-  $("home").classList.remove("hide"); $("home").scrollTop = 0;
-}
-const play = m => { $("home").classList.add("hide"); setMode(m); };
-$("hPlay").onclick = () => play("levels");
-$("hDaily").onclick = () => play("daily");
-$("hRush").onclick = () => play("rush");
-$("hA").onclick = () => $("openA").click();
-$("hL").onclick = () => $("openL").click();
-$("hC").onclick = () => $("openC").click();
-$("goHome").onclick = showHome;
-$("closeC").onclick = () => $("credits").classList.remove("show");
-$("copyMail").onclick = () => { try { navigator.clipboard.writeText("mikl59184@gmail.com").then(() => toast("Adresse copiée"), () => toast("Copie impossible : sélectionne l'adresse à la main")); } catch (e) { toast("Copie impossible : sélectionne l'adresse à la main"); } };
 
-// ---- Sharing ----
-function share(text) {
-  lastShare = text;
+// ---- Modal (confirmations, shared image) ----
+function modal(html, btns) {
+  $("modalBox").innerHTML = html + '<div class="btns"></div>';
+  const box = $("modalBox").querySelector(".btns");
+  btns.forEach(b => { const e = document.createElement("button"); e.textContent = b.t; if (b.cls) e.className = b.cls; e.onclick = () => { if (!b.keep) $("modal").classList.remove("show"); b.fn && b.fn(); }; box.appendChild(e); });
+  $("modal").classList.add("show");
+}
+
+// ---- Settings ----
+document.querySelectorAll(".sw").forEach(b => b.onclick = () => { const k = b.dataset.k; save.set[k] = !save.set[k]; store(); applySet(); if (k === "sound" && save.set.sound) sfx.num(); if (k === "vib") buzz(30); if (Z && (k === "cb" || k === "big")) { build(); draw(); } homeArt(); });
+const encode = () => "NZ1:" + btoa(unescape(encodeURIComponent(JSON.stringify(save))));
+$("sExport").onclick = () => { $("sCode").value = encode(); $("sCode").select(); };
+$("sCopy").onclick = () => { if (!$("sCode").value) $("sCode").value = encode(); copy($("sCode").value, "Code copié"); };
+$("sImport").onclick = () => {
+  const raw = $("sCode").value.trim();
+  let d = null;
+  try { if (raw.startsWith("NZ1:")) d = JSON.parse(decodeURIComponent(escape(atob(raw.slice(4))))); } catch (e) {}
+  if (!d || typeof d !== "object" || !d.best) { toast("Ce code n'est pas valide"); return; }
+  modal("<b>Restaurer ce code ?</b><p>Ta progression actuelle sur cet appareil sera remplacée par celle du code (" + plural(Object.keys(d.best).length, "niveau") + " réussi" + (Object.keys(d.best).length > 1 ? "s" : "") + ").</p>",
+    [{ t: "Annuler" }, { t: "Restaurer", cls: "main", fn: () => { save = d; fix(); store(); applyTheme(save.theme); applySet(); shut("settings"); showHome(); toast("Progression restaurée"); } }]);
+};
+$("sReset").onclick = () => modal("<b>Tout effacer ?</b><p>Niveaux, records, succès, statistiques et thèmes seront supprimés de cet appareil. Pense à copier ton code de sauvegarde avant.</p>",
+  [{ t: "Annuler" }, { t: "Tout effacer", cls: "danger", fn: () => { const keep = save.set; save = { set: keep }; fix(); save.tuto = true; store(); applyTheme(save.theme); shut("settings"); showHome(); toast("Progression effacée"); } }]);
+$("sTuto").onclick = () => { shut("settings"); startTuto(); };
+
+// ---- Statistics ----
+function renderStats() {
+  const st = save.st, groups = {};
+  for (const k in save.best) { const [w, h, x] = shapeOf(+k), g = w + "×" + h + (x ? " expert" : ""); (groups[g] = groups[g] || []).push(save.best[k]); }
+  const rows = Object.entries(groups).map(([g, a]) => ({ g, n: a.length, avg: a.reduce((s, v) => s + v, 0) / a.length, min: Math.min(...a) }));
+  rows.sort((a, b) => { const c = s => s.split(/[× ]/); const [aw, ah] = c(a.g), [bw, bh] = c(b.g); return aw * ah - bw * bh || a.g.localeCompare(b.g); });
+  const top = Math.max(1, ...rows.map(r => r.avg));
+  const hist = save.hist.slice(-30), hmax = Math.max(1, ...hist.map(x => x.ms));
+  const dVals = Object.values(save.daily), dBest = dVals.length ? Math.min(...dVals.map(r => r.ms)) : 0;
+  const hours = Math.floor(st.play / 3600000), mins = Math.floor(st.play / 60000) % 60;
+  let h = '<div class="kpis"><div><b>' + solvedCount() + "</b><small>niveaux réussis</small></div><div><b>" + st.solves + "</b><small>grilles résolues au total</small></div><div><b>" + (hours ? hours + " h " + String(mins).padStart(2, "0") : mins + " min") + "</b><small>de résolution</small></div><div><b>" + st.hints + "</b><small>indices utilisés</small></div></div>";
+  h += "<h3>Par taille de grille</h3>";
+  h += rows.length ? rows.map(r => '<div class="sz"><div class="lab">' + esc(r.g) + "<small>" + plural(r.n, "niveau") + '</small></div><div class="track"><i style="width:' + (r.avg / top * 100) + '%"></i></div><div class="val">' + fmt(r.avg).slice(0, 5) + "</div></div>").join("") + '<p class="legend">Barre : temps moyen de tes records. Meilleur : ' + rows.map(r => esc(r.g) + " " + fmt(r.min)).join(" · ") + "</p>"
+    : '<p class="empty">Réussis ton premier niveau pour voir tes temps par taille de grille.</p>';
+  h += "<h3>Tes " + (hist.length || "") + " dernières grilles</h3>";
+  h += hist.length ? '<div class="spark">' + hist.map(x => '<i class="' + (x.h ? "h" : "") + '" style="height:' + Math.max(3, x.ms / hmax * 100) + '%" title="' + esc(x.s + " · " + fmt(x.ms)) + '"></i>').join("") + '</div><p class="legend">Hauteur : temps de résolution. En rouge : grilles avec indice.</p>'
+    : '<p class="empty">Tes prochaines grilles apparaîtront ici.</p>';
+  h += '<h3>Défi du jour et Chrono 3 min</h3><div class="kpis"><div><b>' + st.daily + "</b><small>défis réussis</small></div><div><b>" + (dBest ? fmt(dBest) : "—") + "</b><small>meilleur défi</small></div><div><b>" + st.rushBest + "</b><small>record au chrono</small></div><div><b>" + st.rushRuns + "</b><small>parties de chrono</small></div></div>";
+  h += '<h3>Régularité</h3><div class="kpis"><div><b>' + (st.streak || 1) + "</b><small>jours de suite</small></div><div><b>" + got() + "/" + ALL.length + "</b><small>succès</small></div></div>";
+  $("statBody").innerHTML = h;
+}
+$("hStat").onclick = () => { renderStats(); open("stats"); };
+
+// ---- Sharing: an image of the result, or the text ----
+let lastWin = null;
+function shareImage(info) {
+  const C = colors(), cv = document.createElement("canvas"), S = 1080, H = 1350, x = cv.getContext("2d");
+  cv.width = S; cv.height = H;
+  x.fillStyle = C.bg; x.fillRect(0, 0, S, H);
+  const font = (w, px) => w + " " + px + "px Rubik, system-ui, sans-serif";
+  x.fillStyle = "#fff"; x.textAlign = "center"; x.font = font(800, 84); x.fillText("Natha Zip", S / 2, 150);
+  x.fillStyle = C.soft; x.font = font(500, 44); x.fillText(info.title, S / 2, 222);
+  const gz = info.z;
+  if (gz) {
+    const box = 720, cell = Math.floor(box / Math.max(gz.w, gz.h)), bw = cell * gz.w, bh = cell * gz.h, ox = (S - bw) / 2, oy = 290 + (box - bh) / 2;
+    for (let i = 0; i < gz.N; i++) { x.fillStyle = C.on; const cx = ox + (i % gz.w) * cell, cy = oy + ((i / gz.w) | 0) * cell; x.beginPath(); x.roundRect(cx + cell * 0.04, cy + cell * 0.04, cell * 0.92, cell * 0.92, cell * 0.16); x.fill(); }
+    // The grid is shown unsolved, so the picture never gives the answer away.
+    const pt = i => [ox + (i % gz.w) * cell + cell / 2, oy + ((i / gz.w) | 0) * cell + cell / 2];
+    x.strokeStyle = C.wall; x.lineWidth = cell * 0.14; x.lineCap = "round";
+    for (const w of gz.walls) { const [a, b] = w.split("-").map(Number), cx = a % gz.w, cy = (a / gz.w) | 0; x.beginPath(); if (b === a + 1) { x.moveTo(ox + (cx + 1) * cell, oy + cy * cell + cell * 0.06); x.lineTo(ox + (cx + 1) * cell, oy + cy * cell + cell * 0.94); } else { x.moveTo(ox + cx * cell + cell * 0.06, oy + (cy + 1) * cell); x.lineTo(ox + cx * cell + cell * 0.94, oy + (cy + 1) * cell); } x.stroke(); }
+    for (const c in gz.num) { const [a, b] = pt(+c); x.fillStyle = C.dot; x.beginPath(); x.arc(a, b, cell * 0.31, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = font(700, Math.round(cell * 0.34)); x.textBaseline = "middle"; x.fillText(gz.num[c], a, b + 2); x.textBaseline = "alphabetic"; }
+  } else {
+    x.fillStyle = C.acc; x.font = font(800, 360); x.fillText(String(info.big), S / 2, 760);
+    x.fillStyle = "#fff"; x.font = font(500, 56); x.fillText(info.bigLabel, S / 2, 860);
+  }
+  x.fillStyle = C.acc; x.font = font(800, 96); x.fillText(info.line1, S / 2, 1140);
+  x.fillStyle = C.soft; x.font = font(500, 44); x.fillText(info.line2, S / 2, 1210);
+  x.fillStyle = C.soft; x.font = font(400, 34); x.fillText(gz ? "À toi de relier les numéros !" : "Saurais-tu faire mieux ?", S / 2, 1290);
+  return cv;
+}
+async function share(info) {
   save.st.shares++; store(); check();
-  const fallback = () => { $("shareT").value = text; $("share").classList.add("show"); $("shareT").select(); };
-  try { navigator.clipboard.writeText(text).then(() => toast("Résultat copié : colle-le dans un message"), fallback); } catch (e) { fallback(); }
+  const cv = shareImage(info), url = cv.toDataURL("image/png");
+  try {
+    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    const file = new File([blob], "natha-zip.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: info.text }); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  modal("<b>Ton résultat</b><p>Appuie longuement sur l'image pour l'enregistrer ou l'envoyer.</p><img alt=\"Image du résultat\" src=\"" + url + "\">", [{ t: "Copier le texte", keep: true, fn: () => copy(info.text, "Texte copié : colle-le dans un message") }, { t: "Fermer", cls: "main" }]);
 }
-$("shareOk").onclick = () => $("share").classList.remove("show");
 
 // ---- Overlay on the board ----
 function overlay(title, lines, btns) {
@@ -530,12 +741,12 @@ const hideOverlay = () => $("win").classList.remove("show");
 
 // ---- Modes ----
 function setMode(m) {
-  mode = m; save.mode = m; store();
+  mode = m; if (m !== "tuto") { save.mode = m; store(); }
   for (const [id, k] of [["mLevels", "levels"], ["mDaily", "daily"], ["mRush", "rush"]]) $(id).setAttribute("aria-pressed", k === m);
   rush.on = false;
   if (m === "levels") load(save.lv);
   else if (m === "daily") loadDaily();
-  else rushReady();
+  else if (m === "rush") rushReady();
 }
 function loadZ(z) {
   Z = z; path = []; t0 = 0; tEnd = 0; done = false; Lv = { hints: 0, backs: 0, resets: 0 };
@@ -546,17 +757,21 @@ function load(lv) {
   if (lv === 1 && save.unlocked >= 10) grant("home");
   save.lv = lv; store(); loadZ(levelPuzzle(lv));
 }
+const dailyText = r => "Natha Zip · Défi du " + dayLabel(true) + " réussi en " + fmt(r.ms) + " · " + plural(r.hints, "indice");
 function loadDaily() {
   loadZ(dailyPuzzle());
   const r = save.daily[today()];
-  if (r) { done = true; ui(); overlay("Défi du jour réussi", [["Ton temps", fmt(r.ms)], ["Indices", String(r.hints)], "Nouveau défi demain"], [{ t: "Partager", main: true, fn: () => share(dailyText(r)) }, { t: "Rejouer", fn: () => { loadZ(dailyPuzzle()); } }]); }
+  if (r) {
+    done = true; ui();
+    overlay("Défi du jour réussi", [["Ton temps", fmt(r.ms)], ["Indices", String(r.hints)], "Nouveau défi demain"],
+      [{ t: "Partager", main: true, fn: () => share({ z: dailyPuzzle(), title: "Défi du " + dayLabel(true), line1: fmt(r.ms), line2: plural(r.hints, "indice"), text: dailyText(r) }) }, { t: "Rejouer", fn: () => loadZ(dailyPuzzle()) }]);
+  }
 }
-const dailyText = r => "Natha Zip · Défi du " + dayLabel(true) + " réussi en " + fmt(r.ms) + " · " + plural(r.hints, "indice");
 function rushReady() {
   loadZ(rushPuzzle(0)); done = true; ui();
   overlay("Chrono 3 minutes", ["Résous le plus de grilles possible.", ["Record", plural(save.st.rushBest, "grille")]], [{ t: "Partir", main: true, fn: rushGo }]);
 }
-function rushGo() { rush = { on: true, end: performance.now() + 180000, count: 0, hints: 0 }; loadZ(rushPuzzle(0)); }
+function rushGo() { rush = { on: true, end: performance.now() + 180000, count: 0, hints: 0 }; save.st.rushRuns++; store(); loadZ(rushPuzzle(0)); }
 function endRush() {
   rush.on = false; done = true; drawing = false;
   const k = rush.count, old = save.st.rushBest;
@@ -564,35 +779,59 @@ function endRush() {
   store();
   if (k === 0) grant("zero");
   if (k >= 8 && !rush.hints) grant("rclean");
-  check({ mode: "rush" });
-  ui();
+  check({ mode: "rush" }); ui();
+  if (k > old) { confetti(); sfx.win(); }
+  const txt = "Natha Zip · Chrono 3 min : " + plural(k, "grille") + " résolue" + (k > 1 ? "s" : "");
   overlay("Temps écoulé", [["Grilles résolues", String(k)], k > old && old ? "Nouveau record !" : ["Record", plural(save.st.rushBest, "grille")]],
-    [{ t: "Rejouer", main: true, fn: rushGo }, { t: "Partager", fn: () => share("Natha Zip · Chrono 3 min : " + plural(k, "grille") + " résolue" + (k > 1 ? "s" : "")) }]);
+    [{ t: "Rejouer", main: true, fn: rushGo }, { t: "Partager", fn: () => share({ title: "Chrono 3 minutes", big: k, bigLabel: k > 1 ? "grilles résolues" : "grille résolue", line1: "en 3 min", line2: k > old && old ? "Nouveau record" : "Record : " + plural(save.st.rushBest, "grille"), text: txt }) }]);
+}
+// The tutorial
+function startTuto() {
+  $("home").classList.add("hide");
+  for (const id of ["mLevels", "mDaily", "mRush"]) $(id).setAttribute("aria-pressed", false);
+  mode = "tuto"; rush.on = false; loadZ(tutoPuzzle());
+}
+function tutoGuide() {
+  if (done) return;
+  const onTrack = path.every((c, i) => c === Z.sol[i]);
+  if (!path.length) { mark(Z.start); say("Pose le doigt sur le 1", true); return; }
+  if (!onTrack) { say("Pas par là : reviens en arrière en glissant sur ton trait", true); return; }
+  mark(Z.sol[path.length], path[path.length - 1]);
+  say(seen() < 2 ? "Sans lever le doigt, glisse jusqu'au 2" : path.length < 6 ? "Continue : chaque case doit être remplie" : "La barre rouge est une cloison : contourne-la et finis sur le 3", true);
 }
 
 // ---- Board drawing (SVG, 100 units a cell) ----
 const NS = "http://www.w3.org/2000/svg";
-let line, head, hintG, cellEls = [];
+let line, head, hintG, cellEls = [], numEls = {};
 function el(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
-const ctr = c => [(c % Z.n) * 100 + 50, ((c / Z.n) | 0) * 100 + 50];
+const ctr = c => [(c % Z.w) * 100 + 50, ((c / Z.w) | 0) * 100 + 50];
+function fit() {
+  const wrap = $("wrap"), maxH = Math.max(240, innerHeight * 0.56);
+  wrap.style.aspectRatio = Z.w + " / " + Z.h;
+  wrap.style.width = "min(100%, " + Math.round(maxH * Z.w / Z.h) + "px)";
+}
 function build() {
-  const svg = $("board"), n = Z.n; svg.innerHTML = ""; cellEls = [];
-  svg.setAttribute("viewBox", `0 0 ${n * 100} ${n * 100}`);
-  for (let i = 0; i < n * n; i++) cellEls.push(el("rect", { x: (i % n) * 100 + 4, y: ((i / n) | 0) * 100 + 4, width: 92, height: 92, rx: 16, fill: "var(--cell)" }, svg));
+  const svg = $("board"), w = Z.w, h = Z.h, big = save.set.big; svg.innerHTML = ""; cellEls = []; numEls = {};
+  svg.setAttribute("viewBox", `0 0 ${w * 100} ${h * 100}`);
+  fit();
+  for (let i = 0; i < Z.N; i++) cellEls.push(el("rect", { x: (i % w) * 100 + 4, y: ((i / w) | 0) * 100 + 4, width: 92, height: 92, rx: 16, fill: "var(--cell)" }, svg));
   const g = el("g", {}, svg);
   line = el("polyline", { fill: "none", stroke: "var(--acc)", "stroke-width": 40, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
-  head = el("circle", { r: 0, fill: "var(--acc)" }, g);
-  for (const w of Z.walls) {
-    const [a, b] = w.split("-").map(Number), x = a % n, y = (a / n) | 0;
+  head = el("circle", { r: 0, fill: "var(--acc)", class: "head" }, g);
+  for (const wl of Z.walls) {
+    const [a, b] = wl.split("-").map(Number), x = a % w, y = (a / w) | 0;
     const at = b === a + 1 ? { x1: (x + 1) * 100, y1: y * 100 + 6, x2: (x + 1) * 100, y2: y * 100 + 94 } : { x1: x * 100 + 6, y1: (y + 1) * 100, x2: x * 100 + 94, y2: (y + 1) * 100 };
     el("line", { ...at, stroke: "var(--wall)", "stroke-width": 14, "stroke-linecap": "round" }, svg);
+    if (save.set.cb) el("line", { ...at, stroke: "#fff", "stroke-width": 6, "stroke-dasharray": "10 12", "stroke-linecap": "butt" }, svg);
   }
   for (const c in Z.num) {
-    const [x, y] = ctr(+c);
-    el("circle", { cx: x, cy: y, r: 31, fill: "var(--dot)" }, svg);
-    el("text", { x, y: y + 12, "text-anchor": "middle", "font-size": 34, "font-weight": 700, fill: "#fff", "font-family": "Rubik,system-ui,sans-serif" }, svg).textContent = Z.num[c];
+    const [x, y] = ctr(+c), gg = el("g", { class: "num" }, svg);
+    el("circle", { cx: x, cy: y, r: big ? 40 : 31, fill: "var(--dot)" }, gg);
+    el("text", { x, y: y + (big ? 16 : 12), "text-anchor": "middle", "font-size": big ? 46 : 34, "font-weight": 700, fill: "#fff", "font-family": "Rubik,system-ui,sans-serif" }, gg).textContent = Z.num[c];
+    numEls[c] = gg;
   }
   hintG = el("g", { class: "pulse", "pointer-events": "none" }, svg);
+  svg.classList.remove("enter"); void svg.getBoundingClientRect(); svg.classList.add("enter");
 }
 function draw() {
   const set = new Set(path);
@@ -602,6 +841,7 @@ function draw() {
   const e = pts[pts.length - 1];
   if (e) { head.setAttribute("cx", e[0]); head.setAttribute("cy", e[1]); head.setAttribute("r", 26); } else head.setAttribute("r", 0);
 }
+function hit(c) { const g = numEls[c]; if (!g) return; g.classList.remove("hit"); void g.getBBox(); g.classList.add("hit"); }
 function mark(target, from) {
   hintG.innerHTML = "";
   const [x, y] = ctr(target);
@@ -616,11 +856,12 @@ function say(text, on) { $("hint").textContent = text; $("hint").classList.toggl
 function ui() {
   const lv = mode === "levels";
   $("prev").hidden = $("nextLv").hidden = !lv;
-  $("lvl").textContent = lv ? "Niveau " + save.lv : mode === "daily" ? "Défi du " + dayLabel() : plural(rush.count, "grille");
-  $("size").textContent = Z.n + "×" + Z.n;
+  $("lvl").textContent = lv ? "Niveau " + save.lv : mode === "daily" ? "Défi du " + dayLabel() : mode === "tuto" ? "Tutoriel" : plural(rush.count, "grille");
+  $("size").textContent = sizeLabel(Z);
+  $("xTag").hidden = !Z.expert;
   const r = save.daily[today()];
-  $("bestL").textContent = mode === "levels" ? "Record" : mode === "daily" ? "Ton temps" : "Record";
-  $("best").textContent = mode === "levels" ? (save.best[save.lv] ? fmt(save.best[save.lv]) : "—") : mode === "daily" ? (r ? fmt(r.ms) : "—") : plural(save.st.rushBest, "grille");
+  $("bestL").textContent = mode === "daily" ? "Ton temps" : "Record";
+  $("best").textContent = lv ? (save.best[save.lv] ? fmt(save.best[save.lv]) : "—") : mode === "daily" ? (r ? fmt(r.ms) : "—") : mode === "rush" ? plural(save.st.rushBest, "grille") : "—";
   $("hints").textContent = Lv.hints;
   $("aCount").textContent = got();
   $("prev").disabled = save.lv <= 1;
@@ -630,8 +871,9 @@ function ui() {
   $("reset").disabled = done || !path.length;
   $("skip").disabled = done;
   $("hintB").disabled = done;
-  const left = Z.n * Z.n - path.length;
+  const left = Z.N - path.length;
   if (!done && left === 0) grant("fake");
+  if (mode === "tuto") { tutoGuide(); return; }
   say(done ? "" : !path.length ? "Pose le doigt sur le 1 et glisse pour tracer" : seen() < Z.last ? "Prochain numéro : " + (seen() + 1) : left ? "Il reste " + left + " case" + (left > 1 ? "s" : "") + " à remplir" : "Le chemin doit finir sur le " + Z.last);
 }
 
@@ -649,7 +891,7 @@ function tick() {
     const ms = done ? tEnd - t0 : t0 ? now - t0 : 0;
     $("time").textContent = fmt(ms);
     const s = Math.floor(ms / 1000);
-    if (!done && s !== lastSec) { lastSec = s; if (ms > 180000) grant("slow3"); if (ms > 600000) grant("slow10"); }
+    if (!done && mode !== "tuto" && s !== lastSec) { lastSec = s; if (ms > 180000) grant("slow3"); if (ms > 600000) grant("slow10"); }
   }
   requestAnimationFrame(tick);
 }
@@ -657,30 +899,37 @@ function tick() {
 // ---- Moves ----
 function changed() {
   if (hintG) hintG.innerHTML = "";
-  if (!done && path.length === Z.n * Z.n && Z.num[path[path.length - 1]] === Z.last && seen() === Z.last) { win(); return; }
+  if (!done && path.length === Z.N && Z.num[path[path.length - 1]] === Z.last && seen() === Z.last) { win(); return; }
   draw(); ui();
 }
 function backs(k) { Lv.backs += k; if (Lv.backs >= 100) grant("lost"); }
+function logHist(ms) { save.hist.push({ m: mode, s: sizeLabel(Z) + (Z.expert ? " expert" : ""), ms: Math.round(ms), h: Lv.hints, t: Date.now() }); if (save.hist.length > 200) save.hist = save.hist.slice(-200); }
 function win() {
   tEnd = performance.now(); drawing = false;
-  const ms = tEnd - t0, st = save.st, e = { mode, ms, n: Z.n, hints: Lv.hints, backs: Lv.backs, hour: new Date().getHours() };
-  st.solves++; st.play += ms;
-  try { navigator.vibrate && navigator.vibrate(30); } catch (x) {}
+  const ms = tEnd - t0, st = save.st, e = { mode, ms, n: Math.min(Z.w, Z.h), cells: Z.N, x: Z.expert, hints: Lv.hints, backs: Lv.backs, hour: new Date().getHours() };
+  sfx.win(); buzz([20, 40, 30]);
+  if (mode === "tuto") {
+    done = true; draw(); ui(); confetti(); save.tuto = true; store();
+    overlay("Bravo, tu as compris !", ["Un seul trait, les numéros dans l'ordre, toutes les cases remplies."], [{ t: "Commencer à jouer", main: true, fn: () => setMode("levels") }]);
+    return;
+  }
+  st.solves++; st.play += ms; logHist(ms);
   if (mode === "rush") {
     rush.count++; store(); check(e);
     draw(); say("Grille réussie !", true);
     setTimeout(() => { if (rush.on) loadZ(rushPuzzle(rush.count)); }, 350);
     done = true; ui(); return;
   }
-  done = true; draw();
+  done = true; draw(); confetti();
   $("time").classList.add("won");
+  const solved = { z: Z, path: path.slice() };
   if (mode === "daily") {
     const k = today(), old = save.daily[k];
     if (!old) st.daily++;
-    const r = !old || ms < old.ms ? { ms, hints: Lv.hints } : old;
-    save.daily[k] = r; store(); check(e); ui();
-    overlay("Défi du jour réussi", [["Temps", fmt(ms)], ["Indices utilisés", String(Lv.hints)], old ? (ms < old.ms ? "Meilleur temps du jour !" : "Ton meilleur : " + fmt(old.ms)) : "Nouveau défi demain"],
-      [{ t: "Partager mon temps", main: true, fn: () => share(dailyText({ ms, hints: Lv.hints })) }, { t: "Rejouer", fn: () => loadZ(dailyPuzzle()) }]);
+    save.daily[k] = !old || ms < old.ms ? { ms, hints: Lv.hints } : old; store(); check(e); ui();
+    const h = Lv.hints;
+    overlay("Défi du jour réussi", [["Temps", fmt(ms)], ["Indices utilisés", String(h)], old ? (ms < old.ms ? "Meilleur temps du jour !" : "Ton meilleur : " + fmt(old.ms)) : "Nouveau défi demain"],
+      [{ t: "Partager mon temps", main: true, fn: () => share({ ...solved, title: "Défi du " + dayLabel(true), line1: fmt(ms), line2: plural(h, "indice"), text: dailyText({ ms, hints: h }) }) }, { t: "Rejouer", fn: () => loadZ(dailyPuzzle()) }]);
     return;
   }
   const old = save.best[save.lv], rec = !old || ms < old;
@@ -691,15 +940,18 @@ function win() {
   if (st.dayDate !== today()) { st.dayDate = today(); st.dayCount = 0; }
   st.dayCount++;
   save.unlocked = Math.max(save.unlocked, save.lv + 1); store(); check(e); ui();
-  const lvNow = save.lv, n = Z.n, h = Lv.hints;
+  const lvNow = save.lv, size = sizeLabel(Z) + (Z.expert ? " expert" : ""), h = Lv.hints;
   overlay("Niveau " + lvNow + " réussi", [["Temps", fmt(ms)], ["Indices utilisés", String(h)], rec ? (old ? "Nouveau record !" : "Premier record") : "Record : " + fmt(old)],
-    [{ t: "Niveau suivant", main: true, fn: () => load(lvNow + 1) }, { t: "Partager", fn: () => share("Natha Zip · Niveau " + lvNow + " (" + n + "×" + n + ") réussi en " + fmt(ms) + " · " + plural(h, "indice")) }]);
+    [{ t: "Niveau suivant", main: true, fn: () => load(lvNow + 1) }, { t: "Partager", fn: () => share({ ...solved, title: "Niveau " + lvNow + " · " + size, line1: fmt(ms), line2: plural(h, "indice"), text: "Natha Zip · Niveau " + lvNow + " (" + size + ") réussi en " + fmt(ms) + " · " + plural(h, "indice") }) }]);
 }
 function hint() {
   if (done) return;
-  Lv.hints++; save.st.hints++; if (mode === "rush") rush.hints = (rush.hints || 0) + 1; store();
-  if (Lv.hints > 5) grant("help");
-  check();
+  sfx.hint();
+  if (mode !== "tuto") {
+    Lv.hints++; save.st.hints++; if (mode === "rush") rush.hints++; store();
+    if (Lv.hints > 5) grant("help");
+    check();
+  }
   if (!path.length) { draw(); ui(); mark(Z.start); say("Indice : commence sur le 1", true); return; }
   // The longest start of the path that can still be finished: first what it shares with the stored solution, then a search.
   let lo = 0; while (lo < path.length && path[lo] === Z.sol[lo]) lo++;
@@ -709,7 +961,8 @@ function hint() {
     while (a < b) { const m = (a + b + 1) >> 1, c = solve(path.slice(0, m)); if (c) { a = m; k = m; comp = c; } else b = m - 1; }
   }
   if (k < path.length) {
-    backs(path.length - k); path = path.slice(0, k); save.st.wrong++; store(); check();
+    backs(path.length - k); path = path.slice(0, k);
+    if (mode !== "tuto") { save.st.wrong++; store(); check(); }
     draw(); ui(); mark(path[path.length - 1]); say("Indice : retour au dernier bon déplacement", true);
     return;
   }
@@ -719,34 +972,34 @@ function hint() {
 }
 // Walk from the end of the path toward cell c, one step at a time, so a fast swipe never skips a cell.
 function walkTo(c) {
-  const n = Z.n;
-  for (let g = 0; g < 60 && path[path.length - 1] !== c; g++) {
+  const w = Z.w;
+  for (let g = 0; g < 80 && path[path.length - 1] !== c; g++) {
     const e = path[path.length - 1], prev = path[path.length - 2];
-    if (c === prev) { path.pop(); backs(1); continue; }
-    const dx = (c % n) - (e % n), dy = ((c / n) | 0) - ((e / n) | 0);
-    const sx = e + Math.sign(dx), sy = e + Math.sign(dy) * n, tries = [];
+    if (c === prev) { path.pop(); backs(1); sfx.back(); continue; }
+    const dx = (c % w) - (e % w), dy = ((c / w) | 0) - ((e / w) | 0);
+    const sx = e + Math.sign(dx), sy = e + Math.sign(dy) * w, tries = [];
     if (Math.abs(dx) >= Math.abs(dy)) { if (dx) tries.push(sx); if (dy) tries.push(sy); }
     else { if (dy) tries.push(sy); if (dx) tries.push(sx); }
     let moved = false;
     for (const s of tries) {
-      if (s === prev) { path.pop(); backs(1); moved = true; break; }
-      if (canAdd(s)) { path.push(s); if (!t0) t0 = performance.now(); moved = true; break; }
+      if (s === prev) { path.pop(); backs(1); sfx.back(); moved = true; break; }
+      if (canAdd(s)) { path.push(s); if (!t0) t0 = performance.now(); if (Z.num[s]) { sfx.num(); buzz(15); hit(s); } else sfx.step(); moved = true; break; }
     }
     if (!moved) break;
   }
 }
 function cellAt(ev) {
-  const r = $("board").getBoundingClientRect(), n = Z.n;
-  const x = Math.floor((ev.clientX - r.left) / r.width * n), y = Math.floor((ev.clientY - r.top) / r.height * n);
-  return x < 0 || y < 0 || x >= n || y >= n ? -1 : y * n + x;
+  const r = $("board").getBoundingClientRect();
+  const x = Math.floor((ev.clientX - r.left) / r.width * Z.w), y = Math.floor((ev.clientY - r.top) / r.height * Z.h);
+  return x < 0 || y < 0 || x >= Z.w || y >= Z.h ? -1 : y * Z.w + x;
 }
 const board = $("board");
 board.addEventListener("pointerdown", ev => {
   if (done) return;
   const c = cellAt(ev); if (c < 0) return;
   ev.preventDefault();
-  if (!path.length) { if (c !== Z.start) { say("Commence sur le 1"); return; } path = [c]; if (!t0) t0 = performance.now(); }
-  else if (path.includes(c)) { const k = path.indexOf(c) + 1; backs(path.length - k); path = path.slice(0, k); }
+  if (!path.length) { if (c !== Z.start) { say("Commence sur le 1", true); return; } path = [c]; if (!t0) t0 = performance.now(); sfx.num(); buzz(15); hit(c); }
+  else if (path.includes(c)) { const k = path.indexOf(c) + 1; if (k < path.length) sfx.back(); backs(path.length - k); path = path.slice(0, k); }
   else walkTo(c);
   drawing = path[path.length - 1] === c;
   if (drawing) { try { board.setPointerCapture(ev.pointerId); } catch (e) {} }
@@ -761,20 +1014,67 @@ board.addEventListener("pointermove", ev => {
 const stop = () => { drawing = false; };
 board.addEventListener("pointerup", stop);
 board.addEventListener("pointercancel", stop);
+addEventListener("resize", () => Z && fit());
 
 $("hintB").onclick = hint;
-$("undo").onclick = () => { if (!done && path.length) { path.pop(); backs(1); changed(); } };
-$("reset").onclick = () => { if (!done && path.length) { if (path.length >= 0.9 * Z.n * Z.n) grant("uturn"); path = []; Lv.resets++; if (Lv.resets >= 10) grant("stub"); changed(); } };
-$("skip").onclick = () => {
-  if (done) return;
-  if (mode === "rush") loadZ(rushPuzzle(rush.count));
-};
+$("undo").onclick = () => { if (!done && path.length) { path.pop(); backs(1); sfx.back(); changed(); } };
+$("reset").onclick = () => { if (!done && path.length) { if (path.length >= 0.9 * Z.N) grant("uturn"); path = []; Lv.resets++; if (Lv.resets >= 10) grant("stub"); sfx.back(); changed(); } };
+$("skip").onclick = () => { if (!done && mode === "rush") loadZ(rushPuzzle(rush.count)); };
 $("prev").onclick = () => save.lv > 1 && load(save.lv - 1);
 $("nextLv").onclick = () => save.best[save.lv] && load(save.lv + 1);
 $("mLevels").onclick = () => setMode("levels");
 $("mDaily").onclick = () => setMode("daily");
 $("mRush").onclick = () => setMode("rush");
-addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "z") $("undo").click(); if (e.key === "Escape") { $("closeA").click(); $("closeC").click(); $("closeL").click(); $("shareOk").click(); } });
+addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "z") $("undo").click(); if (e.key === "Escape") { document.querySelectorAll(".sheet.show:not(#home)").forEach(s => s.classList.remove("show")); $("modal").classList.remove("show"); } });
+
+// ---- Changelog (newest first) ----
+const LOG = [
+  ["3.0", "20 déc. 2026", "Version pro", ["Tutoriel interactif au premier lancement", "Sons, vibrations, confettis et animations du tracé", "Paramètres : sons, vibrations, mode daltonien, gros chiffres, thème", "Sauvegarde transférable par code, et remise à zéro", "Statistiques : temps par taille de grille, dernières grilles, défis, chrono", "Partage du résultat en image", "Nouvelles grilles dès le niveau 41 : 8×8, rectangulaires et expertes (seulement le 1 et le dernier numéro)", "Page Confidentialité", "2 nouveaux succès (50 au total)"]],
+  ["2.4", "20 déc. 2026", "Écran d'accueil", ["Écran d'accueil : reprendre son niveau, défi du jour, chrono 3 min", "Tes chiffres en un coup d'œil : niveaux réussis, succès, jours de suite", "Règles du jeu en 3 lignes", "Bouton maison pour revenir à l'accueil"]],
+  ["2.3", "20 déc. 2026", "Plus de triche", ["Le niveau suivant s'ouvre seulement une fois le niveau réussi", "Le bouton Passer ne reste qu'en Chrono 3 min", "Succès de records et de niveaux passés retirés", "10 nouveaux succès (48 au total), dont 3 succès inversés"]],
+  ["2.2", "20 déc. 2026", "Crédits et nouveautés", ["Écran de crédits avec contact", "Journal des nouveautés"]],
+  ["2.1", "20 déc. 2026", "Nouveaux modes", ["Défi du jour : la même grille 6×6 pour tout le monde", "Chrono 3 min : le plus de grilles possible", "Thèmes Menthe, Corail, Raisin, Néon et Or à débloquer", "Bouton Partager mon résultat", "9 nouveaux succès (42 au total)"]],
+  ["2.0", "20 déc. 2026", "Natha Zip", ["Nouveau nom : Natha Zip", "Indice : retour au dernier bon déplacement, ou direction suivante", "Nombre d'indices affiché en fin de niveau", "33 succès, dont des succès inversés"]],
+  ["1.2", "20 déc. 2026", "Cloisons plus visibles", ["Cloisons rouge corail, plus épaisses"]],
+  ["1.1", "20 déc. 2026", "Logo et cloisons", ["Logo ZIP en un seul trait", "Cloisons infranchissables à partir du niveau 3"]],
+  ["1.0", "20 déc. 2026", "Tracé au doigt", ["Tracé en glissant le doigt", "Niveaux infinis, de 4×4 à 7×7", "Chrono et record par niveau", "Annuler, Effacer, Passer"]],
+  ["0.1", "19 déc. 2026", "Le widget", ["Première version en widget pour l'écran d'accueil Android"]],
+];
+$("verTag").textContent = "v" + VERSION;
+$("verC").textContent = "v" + VERSION + " · " + LOG[0][1];
+$("logList").innerHTML = LOG.map(([v, d, t, items]) => '<li><div class="v">v' + esc(v) + '<span class="d">' + esc(d) + "</span></div><div><h4>" + esc(t) + "</h4><ul>" + items.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul></div></li>").join("");
+
+// ---- Home screen ----
+function homeArt() {
+  const z = gen(424242, 4, 4, 0, 0), w = z.w, s = $("homeArt"), c = i => [(i % w) * 100 + 50, ((i / w) | 0) * 100 + 50];
+  let h = "";
+  for (let i = 0; i < z.N; i++) h += `<rect x="${(i % w) * 100 + 4}" y="${((i / w) | 0) * 100 + 4}" width="92" height="92" rx="16" fill="var(--on)"/>`;
+  h += `<polyline points="${z.sol.map(i => c(i).join(",")).join(" ")}" fill="none" stroke="var(--acc)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (const k in z.num) { const [x, y] = c(+k); h += `<circle cx="${x}" cy="${y}" r="31" fill="var(--dot)"/><text x="${x}" y="${y + 12}" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Rubik,system-ui,sans-serif">${z.num[k]}</text>`; }
+  s.setAttribute("viewBox", `0 0 ${w * 100} ${z.h * 100}`); s.innerHTML = h;
+}
+function showHome() {
+  rush.on = false; drawing = false;
+  $("hSolved").textContent = solvedCount();
+  $("hAch").textContent = got() + "/" + ALL.length;
+  $("hStreak").textContent = save.st.streak || 1;
+  $("hLv").textContent = save.tuto ? "Niveau " + save.lv : "Tutoriel";
+  const r = save.daily[today()];
+  $("hDailyS").textContent = r ? "Réussi en " + fmt(r.ms) : "À relever aujourd'hui";
+  $("hDailyS").classList.toggle("ok", !!r);
+  $("hRushS").textContent = "Record : " + plural(save.st.rushBest, "grille");
+  $("home").classList.remove("hide"); $("home").scrollTop = 0;
+}
+const play = m => { if (!save.tuto) { startTuto(); return; } $("home").classList.add("hide"); setMode(m); };
+$("hPlay").onclick = () => play("levels");
+$("hDaily").onclick = () => play("daily");
+$("hRush").onclick = () => play("rush");
+$("hTuto").onclick = startTuto;
+$("hA").onclick = () => $("openA").click();
+$("hS").onclick = () => open("settings");
+$("hL").onclick = () => open("changes");
+$("hC").onclick = () => open("credits");
+$("goHome").onclick = showHome;
 
 // Days in a row
 function days() {
@@ -788,8 +1088,8 @@ function days() {
 // Keep progress across a page reload
 const start = d => {
   if (d && d.lv) { save = d; fix(); }
-  applyTheme(save.theme); days();
-  setMode(save.mode === "rush" ? "levels" : save.mode);
+  applyTheme(save.theme); applySet(); days();
+  setMode(save.mode === "rush" || save.mode === "tuto" ? "levels" : save.mode);
   check(); homeArt(); showHome(); requestAnimationFrame(tick);
 };
 window.claude?.hot?.snapshot(() => save);
