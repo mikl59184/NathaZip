@@ -343,7 +343,7 @@ h1{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:30px;font-w
 {
 const $ = id => document.getElementById(id);
 const KEY = "zip-chemin-v1";
-const VERSION = "3.0";
+const VERSION = "3.0.1";
 
 // ---- Puzzles: a Hamiltonian path (backbite moves from a snake), numbers along it, walls off it ----
 const dice = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -630,7 +630,9 @@ function renderA() {
 $("tList").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b || b.disabled) return; save.theme = b.dataset.t; store(); applyTheme(save.theme); renderA(); homeArt(); });
 
 // ---- Sheets ----
-const open = id => { $(id).classList.add("show"); $(id).scrollTop = 0; };
+// The screen opened last always comes on top, whichever screen it was opened from.
+let zTop = 5;
+const open = id => { $(id).style.zIndex = ++zTop; $(id).classList.add("show"); $(id).scrollTop = 0; };
 const shut = id => $(id).classList.remove("show");
 $("openA").onclick = () => { renderA(); open("sheet"); };
 $("closeA").onclick = () => shut("sheet");
@@ -1029,6 +1031,7 @@ addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "z"
 
 // ---- Changelog (newest first) ----
 const LOG = [
+  ["3.0.1", "20 déc. 2026", "Correctif", ["Le bouton Changer de thème des Paramètres ouvre bien le choix des thèmes", "Un écran ouvert depuis un autre passe toujours au premier plan"]],
   ["3.0", "20 déc. 2026", "Version pro", ["Tutoriel interactif au premier lancement", "Sons, vibrations, confettis et animations du tracé", "Paramètres : sons, vibrations, mode daltonien, gros chiffres, thème", "Sauvegarde transférable par code, et remise à zéro", "Statistiques : temps par taille de grille, dernières grilles, défis, chrono", "Partage du résultat en image", "Nouvelles grilles dès le niveau 41 : 8×8, rectangulaires et expertes (seulement le 1 et le dernier numéro)", "Page Confidentialité", "2 nouveaux succès (50 au total)"]],
   ["2.4", "20 déc. 2026", "Écran d'accueil", ["Écran d'accueil : reprendre son niveau, défi du jour, chrono 3 min", "Tes chiffres en un coup d'œil : niveaux réussis, succès, jours de suite", "Règles du jeu en 3 lignes", "Bouton maison pour revenir à l'accueil"]],
   ["2.3", "20 déc. 2026", "Plus de triche", ["Le niveau suivant s'ouvre seulement une fois le niveau réussi", "Le bouton Passer ne reste qu'en Chrono 3 min", "Succès de records et de niveaux passés retirés", "10 nouveaux succès (48 au total), dont 3 succès inversés"]],
