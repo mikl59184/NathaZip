@@ -1071,16 +1071,16 @@ textarea.code{min-height:84px;resize:vertical}
 <div class="toast" id="toast" role="status"></div></template>
 
 <style>
-#hub{position:fixed;inset:0;overflow-y:auto;background:#0E2038;color:#fff;display:flex;flex-direction:column;gap:11px;padding:12px 14px 14px}
+#hub{position:fixed;inset:0;overflow-y:auto;background:linear-gradient(var(--hb,#0E2038),var(--hb2,#0E2038)) fixed;color:#fff;display:flex;flex-direction:column;gap:11px;padding:12px 14px 14px}
 #hub button{font-family:inherit}
 #hub header{flex:none;display:flex;align-items:center;gap:12px}
 #hub h1{margin:0;font-size:34px;font-weight:700;line-height:1}
-#hub header p{margin:0;color:#C9DCF2;font-size:16px;flex:1;line-height:1.15}
-#profB{position:relative;display:flex;align-items:center;gap:7px;min-height:46px;padding:0 16px;border-radius:99px;background:#23446F;font-weight:600;font-size:17px}
+#hub header p{margin:0;color:var(--hs,#C9DCF2);font-size:16px;flex:1;line-height:1.15}
+#profB{position:relative;display:flex;align-items:center;gap:7px;min-height:46px;padding:0 16px;border-radius:99px;background:var(--hq,#23446F);font-weight:600;font-size:17px}
 #profB b{color:#FFD84A;font-weight:600}
 #profB.new::after{content:"";position:absolute;top:1px;inset-inline-end:3px;width:13px;height:13px;border-radius:50%;background:#FF4F6E;border:2px solid #0E2038}
-#tri{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;text-align:start;background:#1A3558;border-radius:20px;padding:10px 12px 10px 16px;min-height:62px}
-#tri b{font-size:18px;font-weight:600;line-height:1.15}#tri small{color:#C9DCF2;font-size:14px;grid-row:2}
+#tri{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;text-align:start;background:var(--hp,#1A3558);border-radius:20px;padding:10px 12px 10px 16px;min-height:62px}
+#tri b{font-size:18px;font-weight:600;line-height:1.15}#tri small{color:var(--hs,#C9DCF2);font-size:14px;grid-row:2}
 #tri i{grid-row:1/span 2;grid-column:2;font-style:normal;display:grid;grid-template-columns:repeat(4,auto);gap:5px}
 #tri i svg{width:32px;height:32px;border-radius:11px;opacity:.38;filter:saturate(.3)}#tri i svg.ok{opacity:1;filter:none;outline:3px solid #7CF0D0}
 #hub .three{flex:1;display:grid;grid-template:repeat(2,minmax(250px,1fr))/repeat(2,minmax(0,1fr));gap:11px}
@@ -1100,6 +1100,8 @@ textarea.code{min-height:84px;resize:vertical}
 @container (min-width:300px) and (max-width:399px){.game .tx{grid-template-columns:62px minmax(0,1fr);padding:16px}.game .lg{width:62px;height:62px;border-radius:17px}.game .go{grid-column:1/-1;grid-row:3;margin-top:12px;grid-auto-flow:column;gap:9px;align-items:baseline}}
 @container (max-width:299px){.game .tx{padding:10px;grid-template-columns:42px minmax(0,1fr);gap:0 9px}.game .lg{width:42px;height:42px;border-radius:12px;grid-row:1}.game b{font-size:19px;align-self:center}.game small{display:none}.game .go{grid-column:1/-1;grid-row:2;margin-top:9px;min-height:46px;grid-auto-flow:column;gap:8px;align-items:baseline;padding:5px 10px}}
 @media (max-width:359px){.game b{font-size:20px}.game .tx{padding:11px;gap:0 9px;grid-template-columns:44px minmax(0,1fr) auto}.game .lg{width:44px;height:44px;border-radius:12px}.game .go{padding:5px 12px;font-size:16px}#tri i{grid-template-columns:repeat(2,auto)}#tri i svg{width:26px;height:26px}}
+#hub.worn #tri{padding-top:25px}
+#deco{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
 #prof{position:fixed;inset:0;z-index:10;background:#0E2038;overflow-y:auto;display:none}#prof.show{display:block}
 #prof .pin{max-width:720px;margin:0 auto;padding:0 16px 40px}
 #prof .ptop{position:sticky;top:0;background:#0E2038;display:flex;align-items:center;padding:14px 0 10px;z-index:1}#prof h2{margin:0;flex:1;font-size:31px;font-weight:600}
@@ -1136,6 +1138,7 @@ textarea.code{min-height:84px;resize:vertical}
     <div class="sums" id="pSum"></div>
     <h3 data-t="hero"></h3><p data-t="heroD"></p><div class="skins" id="pLead"></div>
     <h3 data-t="trail"></h3><p data-t="trailD"></p><div class="skins" id="pTrail"></div>
+    <h3 data-t="deco"></h3><p data-t="decoD"></p><div class="skins" id="pDeco"></div>
     <h3 data-t="lang"></h3><p data-t="langD"></p><select id="pLang"><option value="auto"></option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option></select>
     <h3 data-t="save"></h3><p data-t="saveD"></p><textarea id="pCode" spellcheck="false"></textarea><button class="pact" id="pCopy" data-t="copy"></button><button class="pact" id="pLoad" data-t="load"></button><div id="pMsg" role="status"></div>
   </div></div>
@@ -1154,7 +1157,7 @@ function playTrace() {
 {
 const $ = id => document.getElementById(id);
 const KEY = "zip-chemin-v1"; // Kept from the first version, so that nobody loses their progress.
-const VERSION = "4.7";
+const VERSION = "4.8";
 const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches; // A computer with a mouse
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (FINE) document.documentElement.classList.add("fine");
@@ -1914,6 +1917,9 @@ Un quatrième jeu : Natha Ville|A fourth game: Natha Ville|Un cuarto juego: Nath
 Trois pièces identiques fusionnent, et la ville grandit|Three identical pieces merge, and the town grows|Tres piezas iguales se fusionan y la ciudad crece|Drei gleiche Teile verschmelzen, und die Stadt wächst|Tre pezzi uguali si fondono e la città cresce|Três peças iguais se fundem, e a cidade cresce
 Le défi du jour commun passe à # jeux, sur # points|The shared daily challenge now has # games, out of # points|El reto diario común pasa a # juegos, sobre # puntos|Die gemeinsame Tageschallenge hat jetzt # Spiele und # Punkte|La sfida del giorno comune passa a # giochi, su # punti|O desafio do dia comum passa a # jogos, de # pontos
 Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville
+L'accueil s'habille|The start screens dress up|El inicio se viste de fiesta|Der Startbildschirm macht sich schick|La schermata iniziale si veste a festa|A tela inicial se enfeita
+Décor de Noël, puis un décor pour chaque saison et chaque fête, tout seul à la bonne date|A Christmas look, then one for every season and feast, by itself on the right date|Decorado de Navidad y uno para cada estación y fiesta, solo en su fecha|Ein Weihnachtslook, dann einer für jede Jahreszeit und jedes Fest, automatisch am richtigen Tag|Un aspetto natalizio, poi uno per ogni stagione e festa, da solo alla data giusta|Visual de Natal e um para cada estação e festa, sozinho na data certa
+Les décors de fête déjà vus se choisissent dans le profil|Feast looks you have seen can be chosen in the profile|Los decorados de fiesta ya vistos se eligen en el perfil|Gesehene Festlooks lassen sich im Profil auswählen|Gli aspetti di festa già visti si scelgono nel profilo|Os visuais de festa já vistos podem ser escolhidos no perfil
 Chaque jeu garde sa progression|Each game keeps its own progress|Cada juego conserva su progreso|Jedes Spiel behält seinen Fortschritt|Ogni gioco conserva i suoi progressi|Cada jogo mantém o seu progresso`.split("\n").forEach(l => {
   const c = l.split("|"), t = { en: c[1], es: c[2], de: c[3], it: c[4], pt: c[5] }; TABLE[c[0]] = t;
   if (c[0].includes("@") && !c[0].includes("gmail")) { const kinds = []; const rx = c[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[#@]/g, m => { kinds.push(m); return m === "#" ? "(" + NUM.source.replace(/\((?!\?)/g, "(?:") + ")" : "(.+?)"; }); OPEN.push({ rx: new RegExp("^" + rx + "$"), kinds, t }); }
@@ -3100,7 +3106,7 @@ LOG.unshift(V41);
 LOG.unshift(["4.2", "23 déc. 2026", "Le jeu parle ta langue", ["6 langues : français, anglais, espagnol, allemand, italien, portugais", "Langue de l'appareil détectée, ou choisie dans les Paramètres"]]);
 LOG.unshift(["4.3", "23 déc. 2026", "Tout dans le jeu", ["La 3D et la police marchent sans connexion"]]);
 LOG.unshift(["4.4", "23 déc. 2026", "Inès Land", ["Un neuvième monde de bonbons et de sucre d'orge, à partir du niveau 161", "Un bouton maison dans tous les modes, et le bouton retour du téléphone ramène à l'accueil", "Les mondes à découvrir gardent leur image secrète"]]);
-LOG.unshift(["4.7", "24 déc. 2026", "Un quatrième jeu : Natha Ville", ["Trois pièces identiques fusionnent, et la ville grandit", "Le défi du jour commun passe à 4 jeux, sur 4 000 points"]], ["4.6", "24 déc. 2026", "La collection s'agrandit", ["Un troisième jeu : Natha Rebond, un casse-briques en 3D", "Triple défi du jour : les 3 défis à la suite, un seul score", "Profil commun : étoiles, réglages, langue et code de sauvegarde", "9 personnages et 3 traînées à débloquer, valables dans les trois jeux", "Écran d'accueil animé", "Le jeu reste toujours en 3D, sauf si tu choisis la 2D"]], ["4.5", "23 déc. 2026", "Deux jeux en un", ["Un écran d'accueil pour choisir entre Natha Trace et Natha Glisse", "Chaque jeu garde sa progression"]]);
+LOG.unshift(["4.8", "24 déc. 2026", "L'accueil s'habille", ["Décor de Noël, puis un décor pour chaque saison et chaque fête, tout seul à la bonne date", "Les décors de fête déjà vus se choisissent dans le profil"]], ["4.7", "24 déc. 2026", "Un quatrième jeu : Natha Ville", ["Trois pièces identiques fusionnent, et la ville grandit", "Le défi du jour commun passe à 4 jeux, sur 4 000 points"]], ["4.6", "24 déc. 2026", "La collection s'agrandit", ["Un troisième jeu : Natha Rebond, un casse-briques en 3D", "Triple défi du jour : les 3 défis à la suite, un seul score", "Profil commun : étoiles, réglages, langue et code de sauvegarde", "9 personnages et 3 traînées à débloquer, valables dans les trois jeux", "Écran d'accueil animé", "Le jeu reste toujours en 3D, sauf si tu choisis la 2D"]], ["4.5", "23 déc. 2026", "Deux jeux en un", ["Un écran d'accueil pour choisir entre Natha Trace et Natha Glisse", "Chaque jeu garde sa progression"]]);
 $("verC").textContent = "v" + VERSION + " · " + LOG[0][1];
 // The history before 4.0 is in French only
 function renderLog() { $("logList").innerHTML = LOG.filter(e => LANG === "fr" || +e[0].slice(0, 1) >= 4).map(([v, d, t, it]) => `<li><div class="v">v${esc(v)}<span class="d">${esc(d)}</span></div><div><h4>${esc(t)}</h4><ul>${it.map(i => "<li>" + esc(i) + "</li>").join("")}</ul></div></li>`).join(""); }
@@ -3126,7 +3132,7 @@ function playGlisse() {
 {
 const $ = id => document.getElementById(id);
 const KEY = "natha-glisse-v1"; // Kept from the first version, so that nobody loses their progress.
-const VERSION = "2.3";
+const VERSION = "2.4";
 const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches; // A computer with a mouse
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (FINE) document.documentElement.classList.add("fine");
@@ -3980,6 +3986,9 @@ Un quatrième jeu : Natha Ville|A fourth game: Natha Ville|Un cuarto juego: Nath
 Trois pièces identiques fusionnent, et la ville grandit|Three identical pieces merge, and the town grows|Tres piezas iguales se fusionan y la ciudad crece|Drei gleiche Teile verschmelzen, und die Stadt wächst|Tre pezzi uguali si fondono e la città cresce|Três peças iguais se fundem, e a cidade cresce
 Le défi du jour commun passe à # jeux, sur # points|The shared daily challenge now has # games, out of # points|El reto diario común pasa a # juegos, sobre # puntos|Die gemeinsame Tageschallenge hat jetzt # Spiele und # Punkte|La sfida del giorno comune passa a # giochi, su # punti|O desafio do dia comum passa a # jogos, de # pontos
 Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville
+L'accueil s'habille|The start screens dress up|El inicio se viste de fiesta|Der Startbildschirm macht sich schick|La schermata iniziale si veste a festa|A tela inicial se enfeita
+Décor de Noël, puis un décor pour chaque saison et chaque fête, tout seul à la bonne date|A Christmas look, then one for every season and feast, by itself on the right date|Decorado de Navidad y uno para cada estación y fiesta, solo en su fecha|Ein Weihnachtslook, dann einer für jede Jahreszeit und jedes Fest, automatisch am richtigen Tag|Un aspetto natalizio, poi uno per ogni stagione e festa, da solo alla data giusta|Visual de Natal e um para cada estação e festa, sozinho na data certa
+Les décors de fête déjà vus se choisissent dans le profil|Feast looks you have seen can be chosen in the profile|Los decorados de fiesta ya vistos se eligen en el perfil|Gesehene Festlooks lassen sich im Profil auswählen|Gli aspetti di festa già visti si scelgono nel profilo|Os visuais de festa já vistos podem ser escolhidos no perfil
 Chaque jeu garde sa progression|Each game keeps its own progress|Cada juego conserva su progreso|Jedes Spiel behält seinen Fortschritt|Ogni gioco conserva i suoi progressi|Cada jogo mantém o seu progresso`.split("\n").forEach(l => {
   const c = l.split("|"), t = { en: c[1], es: c[2], de: c[3], it: c[4], pt: c[5] }; TABLE[c[0]] = t;
   if (c[0].includes("@") && !c[0].includes("gmail")) { const kinds = []; const rx = c[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[#@]/g, m => { kinds.push(m); return m === "#" ? "(" + NUM.source.replace(/\((?!\?)/g, "(?:") + ")" : "(.+?)"; }); OPEN.push({ rx: new RegExp("^" + rx + "$"), kinds, t }); }
@@ -5186,6 +5195,7 @@ const RI = {
 };
 $("ruleList").innerHTML = [["a", "Glisser", "Le pion file tout droit jusqu'au premier obstacle. Tu ne peux pas l'arrêter en route."], ["r", "Obstacle", "Le pion s'arrête juste devant. Les bords de la grille l'arrêtent aussi."], ["g", "Pastille", "Passe dessus pour la ramasser."], ["e", "Sortie", "Elle s'ouvre quand toutes les pastilles sont ramassées. Il suffit alors de passer dessus."], ["s", "Case d'arrêt", "Le pion s'y arrête toujours."], ["o", "Flèche", "Elle envoie le pion dans son sens, sans l'arrêter."], ["c", "Case fissurée", "Elle tient un seul passage, puis laisse un trou qui arrête le pion comme un obstacle."], ["p", "Téléporteur", "Tu ressors par le cercle qui porte la même lettre, dans le même sens."], ["x", "Étoiles", "3 étoiles avec le minimum de coups et sans indice, 2 étoiles jusqu'à 2 coups de plus."]].map(([i, t, d]) => `<div class="rule"><svg viewBox="0 0 100 100" font-family="Fredoka,system-ui,sans-serif" aria-hidden="true"><rect width="100" height="100" rx="22" fill="var(--cell)"/>${RI[i]}</svg><div><b>${t}</b><p>${d}</p></div></div>`).join("");
 const LOG = [
+  ["2.4", "24 déc. 2026", "L'accueil s'habille", ["Décor de Noël, puis un décor pour chaque saison et chaque fête, tout seul à la bonne date", "Les décors de fête déjà vus se choisissent dans le profil"]],
   ["2.3", "24 déc. 2026", "Un quatrième jeu : Natha Ville", ["Trois pièces identiques fusionnent, et la ville grandit", "Le défi du jour commun passe à 4 jeux, sur 4 000 points"]],
   ["2.2", "24 déc. 2026", "La collection s'agrandit", ["Un troisième jeu : Natha Rebond, un casse-briques en 3D", "Triple défi du jour : les 3 défis à la suite, un seul score", "Profil commun : étoiles, réglages, langue et code de sauvegarde", "9 personnages et 3 traînées à débloquer, valables dans les trois jeux", "Écran d'accueil animé", "Le jeu reste toujours en 3D, sauf si tu choisis la 2D"]],
   ["2.1", "23 déc. 2026", "Deux jeux en un", ["Un écran d'accueil pour choisir entre Natha Trace et Natha Glisse", "Chaque jeu garde sa progression"]],
@@ -5216,7 +5226,7 @@ function playRebond() {
 {
 const $ = id => document.getElementById(id);
 const KEY = "natha-rebond-v1"; // Never changes: it holds the progress of the players.
-const VERSION = "2.1";
+const VERSION = "2.2";
 const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches; // A computer with a mouse
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (FINE) document.documentElement.classList.add("fine");
@@ -6441,6 +6451,9 @@ Un quatrième jeu : Natha Ville|A fourth game: Natha Ville|Un cuarto juego: Nath
 Trois pièces identiques fusionnent, et la ville grandit|Three identical pieces merge, and the town grows|Tres piezas iguales se fusionan y la ciudad crece|Drei gleiche Teile verschmelzen, und die Stadt wächst|Tre pezzi uguali si fondono e la città cresce|Três peças iguais se fundem, e a cidade cresce
 Le défi du jour commun passe à # jeux, sur # points|The shared daily challenge now has # games, out of # points|El reto diario común pasa a # juegos, sobre # puntos|Die gemeinsame Tageschallenge hat jetzt # Spiele und # Punkte|La sfida del giorno comune passa a # giochi, su # punti|O desafio do dia comum passa a # jogos, de # pontos
 Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville
+L'accueil s'habille|The start screens dress up|El inicio se viste de fiesta|Der Startbildschirm macht sich schick|La schermata iniziale si veste a festa|A tela inicial se enfeita
+Décor de Noël, puis un décor pour chaque saison et chaque fête, tout seul à la bonne date|A Christmas look, then one for every season and feast, by itself on the right date|Decorado de Navidad y uno para cada estación y fiesta, solo en su fecha|Ein Weihnachtslook, dann einer für jede Jahreszeit und jedes Fest, automatisch am richtigen Tag|Un aspetto natalizio, poi uno per ogni stagione e festa, da solo alla data giusta|Visual de Natal e um para cada estação e festa, sozinho na data certa
+Les décors de fête déjà vus se choisissent dans le profil|Feast looks you have seen can be chosen in the profile|Los decorados de fiesta ya vistos se eligen en el perfil|Gesehene Festlooks lassen sich im Profil auswählen|Gli aspetti di festa già visti si scelgono nel profilo|Os visuais de festa já vistos podem ser escolhidos no perfil
 Chaque jeu garde sa progression|Each game keeps its own progress|Cada juego conserva su progreso|Jedes Spiel behält seinen Fortschritt|Ogni gioco conserva i suoi progressi|Cada jogo mantém o seu progresso`.split("\n").forEach(l => {
   const c = l.split("|"), t = { en: c[1], es: c[2], de: c[3], it: c[4], pt: c[5] }; TABLE[c[0]] = t;
   if (c[0].includes("@") && !c[0].includes("gmail")) { const kinds = []; const rx = c[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[#@]/g, m => { kinds.push(m); return m === "#" ? "(" + NUM.source.replace(/\((?!\?)/g, "(?:") + ")" : "(.+?)"; }); OPEN.push({ rx: new RegExp("^" + rx + "$"), kinds, t }); }
@@ -7540,7 +7553,8 @@ const RB = (c, t) => `<rect x="14" y="30" width="72" height="40" rx="12" fill="$
 const RI = { m: RB("M", "●"), u: RB("U"), d: RB("D"), n: RB("N", "⚡"), p: RB("P", "◎"), o: RB("O"), a: '<rect x="18" y="64" width="64" height="15" rx="7.500" fill="var(--acc)"/><circle cx="62" cy="40" r="11" fill="#fff"/><path d="M32 60 50 48" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/>', c: '<text x="50" y="65" text-anchor="middle" font-size="44" font-weight="700" fill="var(--acc)">×9</text>', i: RB("I") + '<path d="M44 30l8 18-9 22M52 48l20-6" fill="none" stroke="#1D5287" stroke-width="4"/>', x: RB("X", "✸"), j: RB("J"), s: RB("S"), h: RB("#"), q: RB("?", "★"), b: '<circle cx="50" cy="50" r="33" fill="#E9F4FF"/><circle cx="38" cy="46" r="7" fill="#123"/><circle cx="62" cy="46" r="7" fill="#123"/><path d="M27 30l17 9M73 30l-17 9M37 66h26" stroke="#123" stroke-width="6" stroke-linecap="round"/>', z: '<text x="50" y="69" text-anchor="middle" font-size="58" fill="var(--acc)">★</text>' };
 const BN = { multi: ["Balles en plus", "Chaque balle en donne deux autres."], wide: ["Raquette large", "Elle s'allonge pendant un moment."], fire: ["Balle de feu", "Elle traverse les briques au lieu de rebondir."], mag: ["Aimant", "La balle colle à la raquette : vise, puis relâche."], laser: ["Laser", "La raquette tire toute seule."], slow: ["Balle lente", "Tu as plus de temps pour réagir."], life: ["Vie", "Une vie de plus, une seule fois par partie."], mini: ["Raquette réduite", "Le seul malus : évite-le !"] };
 $("ruleList").innerHTML = [["a", "Raquette", "La balle part plus ou moins de côté selon l'endroit où elle touche la raquette."], ["c", "Combo", "Chaque brique cassée sans repasser par la raquette fait monter le combo et les points."], ["i", "Glace", "Elle se fend, puis casse au deuxième coup."], ["x", "Lave", "Elle explose et emporte les briques autour."], ["j", "Gelée", "Deux coups, et la balle repart n'importe où."], ["m", "Champignon", "Deux coups, et il renvoie toujours la balle vers le haut."], ["u", "Bulle", "Elle libère une balle de plus."], ["d", "Sable", "Il s'écroule avec tout le sable qui le touche."], ["n", "Néon", "Un éclair frappe toute sa ligne."], ["p", "Portail", "La balle entre par l'un et sort par l'autre. Il ne casse jamais."], ["o", "Nuage", "La balle le traverse et le casse, sans rebondir."], ["s", "Pierre", "Il faut trois coups."], ["h", "Métal", "Il ne casse jamais. Le niveau se gagne sans lui."], ["q", "Surprise", "Elle contient toujours un bonus."], ["b", "Boss", "Il se défend de plus en plus fort. Détruis ses projectiles avec la balle, ou évite-les."], ["z", "Étoiles", "Une pour la victoire, une sans perdre de vie, une si tu atteins le combo demandé."]].map(([i, t, d]) => `<div class="rule"><svg viewBox="0 0 100 100" font-family="Fredoka,system-ui,sans-serif" aria-hidden="true"><rect width="100" height="100" rx="22" fill="var(--cell)"/>${RI[i]}</svg><div><b>${t}</b><p>${d}</p></div></div>`).join("") + "<h3>Ce qui tombe</h3>" + Object.keys(BN).map(k => `<div class="rule"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="${BI[k][0]}" stroke="#fff" stroke-width="5"/><g transform="translate(23 23) scale(2.250)" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round">${BI[k][1]}</g></svg><div><b>${BN[k][0]}</b><p>${BN[k][1]}</p></div></div>`).join("");
-const LOG = [["2.1", "24 déc. 2026", "Un quatrième jeu : Natha Ville", ["Trois pièces identiques fusionnent, et la ville grandit", "Le défi du jour commun passe à 4 jeux, sur 4 000 points"]],
+const LOG = [["2.2", "24 déc. 2026", "L'accueil s'habille", ["Décor de Noël, puis un décor pour chaque saison et chaque fête, tout seul à la bonne date", "Les décors de fête déjà vus se choisissent dans le profil"]],
+  ["2.1", "24 déc. 2026", "Un quatrième jeu : Natha Ville", ["Trois pièces identiques fusionnent, et la ville grandit", "Le défi du jour commun passe à 4 jeux, sur 4 000 points"]],
   ["2.0", "24 déc. 2026", "Neuf mondes", ["6 nouveaux mondes : Forêt, Océan, Désert, Cité de nuit, Espace et Îles du ciel", "54 nouveaux dessins et 6 nouveaux boss", "6 nouvelles briques : champignon, bulle, sable, néon, portail et nuage", "Le mode Boss enchaîne les 9 boss", "Balle plus rapide", "Triple défi du jour : les 3 défis à la suite, un seul score", "Profil commun : étoiles, réglages, langue et code de sauvegarde", "9 personnages et 3 traînées à débloquer, valables dans les trois jeux", "Écran d'accueil animé", "Le jeu reste toujours en 3D, sauf si tu choisis la 2D"]],
   ["1.0", "24 déc. 2026", "Natha Rebond", ["3 mondes, 27 dessins à casser et 3 boss en trois phases", "Briques de glace, de lave et de gelée, 7 bonus et un malus", "Une musique qui suit tes combos : chaque brique joue une note", "Défi du jour, Chrono, Survie, Boss, Zen et Duel", "6 langues : français, anglais, espagnol, allemand, italien, portugais"]]];
 $("verC").textContent = "v" + VERSION + " · " + LOG[0][1];
@@ -7567,7 +7581,7 @@ function playVille() {
 {
 const $ = id => document.getElementById(id);
 const KEY = "natha-ville-v1"; // Never changes: it holds the progress of the players.
-const VERSION = "1.0";
+const VERSION = "1.1";
 const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches; // A computer with a mouse
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (FINE) document.documentElement.classList.add("fine");
@@ -8558,6 +8572,9 @@ Un quatrième jeu : Natha Ville|A fourth game: Natha Ville|Un cuarto juego: Nath
 Trois pièces identiques fusionnent, et la ville grandit|Three identical pieces merge, and the town grows|Tres piezas iguales se fusionan y la ciudad crece|Drei gleiche Teile verschmelzen, und die Stadt wächst|Tre pezzi uguali si fondono e la città cresce|Três peças iguais se fundem, e a cidade cresce
 Le défi du jour commun passe à # jeux, sur # points|The shared daily challenge now has # games, out of # points|El reto diario común pasa a # juegos, sobre # puntos|Die gemeinsame Tageschallenge hat jetzt # Spiele und # Punkte|La sfida del giorno comune passa a # giochi, su # punti|O desafio do dia comum passa a # jogos, de # pontos
 Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville|Natha Trace, Natha Rebond, Natha Ville
+L'accueil s'habille|The start screens dress up|El inicio se viste de fiesta|Der Startbildschirm macht sich schick|La schermata iniziale si veste a festa|A tela inicial se enfeita
+Décor de Noël, puis un décor pour chaque saison et chaque fête, tout seul à la bonne date|A Christmas look, then one for every season and feast, by itself on the right date|Decorado de Navidad y uno para cada estación y fiesta, solo en su fecha|Ein Weihnachtslook, dann einer für jede Jahreszeit und jedes Fest, automatisch am richtigen Tag|Un aspetto natalizio, poi uno per ogni stagione e festa, da solo alla data giusta|Visual de Natal e um para cada estação e festa, sozinho na data certa
+Les décors de fête déjà vus se choisissent dans le profil|Feast looks you have seen can be chosen in the profile|Los decorados de fiesta ya vistos se eligen en el perfil|Gesehene Festlooks lassen sich im Profil auswählen|Gli aspetti di festa già visti si scelgono nel profilo|Os visuais de festa já vistos podem ser escolhidos no perfil
 Chaque jeu garde sa progression|Each game keeps its own progress|Cada juego conserva su progreso|Jedes Spiel behält seinen Fortschritt|Ogni gioco conserva i suoi progressi|Cada jogo mantém o seu progresso`.split("\n").forEach(l => {
   const c = l.split("|"), t = { en: c[1], es: c[2], de: c[3], it: c[4], pt: c[5] }; TABLE[c[0]] = t;
   if (c[0].includes("@") && !c[0].includes("gmail")) { const kinds = []; const rx = c[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[#@]/g, m => { kinds.push(m); return m === "#" ? "(" + NUM.source.replace(/\((?!\?)/g, "(?:") + ")" : "(.+?)"; }); OPEN.push({ rx: new RegExp("^" + rx + "$"), kinds, t }); }
@@ -9622,7 +9639,8 @@ const RP = k => `<image href="${IM[k].src}" x="12" y="12" width="76" height="76"
 $("ruleList").innerHTML = RT("Poser", "Touche une case libre. Laisse le doigt dessus pour voir ce qui va fusionner, puis relâche.", RP(1)) + RT("Fusionner", "Trois pièces identiques qui se touchent par un côté n'en font plus qu'une, plus belle, là où tu as posé la dernière.", RP(3)) + RT("Voir plus grand", "Avec 4 pièces ou plus, la fusion rapporte davantage.", '<text x="50" y="66" text-anchor="middle" font-size="42" font-weight="700" fill="var(--acc)">+50</text>')
   + '<h3>Les bâtiments</h3><div class="chain">' + [1, 2, 3, 4, 5, 6, 7, 8].map(k => `<div><img alt="" src="${IM[k].src}"><small>${NAMES[k]}</small></div>`).join("") + "</div><h3>Les animaux</h3>" + RT("Animal", "Il avance d'une case à chaque tour. Sans issue, il s'installe et devient un nid.", RP(21)) + RT("Oiseau", "Il se pose où il veut. Seule la grue l'attrape, sauf si la ville est pleine.", RP(22)) + RT("Nid, parc, zoo", "Trois nids font un parc, trois parcs font un zoo.", RP(12))
   + "<h3>Le reste</h3>" + RT("Étoile joker", "Elle complète une fusion à la place de n'importe quelle pièce. Posée au hasard, elle devient un rocher.", RP(50)) + RT("Grue", "Elle enlève un bâtiment, un rocher ou un animal, qui devient alors un nid.", RP(51)) + RT("Rocher et coffre", "Trois rochers font un coffre. Touche-le pour gagner 1 000 points.", RP(32)) + RT("Case gelée", "Elle se libère quand une fusion a lieu juste à côté.", RP(41)) + RT("Désert et volcan", "Au désert, le vent apporte des rochers. Au volcan, une case rougit trois tours avant de recevoir un rocher : seuls les immeubles et plus résistent.", RP(31)) + RT("Réserve", "Garde une pièce de côté, puis échange-la quand tu veux.", RP(2)) + RT("Étoiles", "Une pour la réussite, deux ou trois selon le nombre de coups.", '<text x="50" y="69" text-anchor="middle" font-size="58" fill="var(--acc)">★</text>');
-const LOG = [["1.0", "24 déc. 2026", "Natha Ville", ["8 bâtiments à construire, de la tente à la merveille", "90 niveaux à objectifs dans 9 mondes", "Ville libre : une ville sans fin, sauvegardée à chaque coup", "Défi du jour, Chrono, Invasion, Zen et Duel", "Animaux, nids, parcs et zoos, joker, grue et coffres", "6 langues : français, anglais, espagnol, allemand, italien, portugais"]]];
+const LOG = [["1.1", "24 déc. 2026", "L'accueil s'habille", ["Décor de Noël, puis un décor pour chaque saison et chaque fête, tout seul à la bonne date", "Les décors de fête déjà vus se choisissent dans le profil"]],
+  ["1.0", "24 déc. 2026", "Natha Ville", ["8 bâtiments à construire, de la tente à la merveille", "90 niveaux à objectifs dans 9 mondes", "Ville libre : une ville sans fin, sauvegardée à chaque coup", "Défi du jour, Chrono, Invasion, Zen et Duel", "Animaux, nids, parcs et zoos, joker, grue et coffres", "6 langues : français, anglais, espagnol, allemand, italien, portugais"]]];
 $("verC").textContent = "v" + VERSION + " · " + LOG[0][1];
 function renderLog() { $("logList").innerHTML = LOG.map(([v, d, t, it]) => `<li><div class="v">v${esc(v)}<span class="d">${esc(d)}</span></div><div><h4>${esc(t)}</h4><ul>${it.map(i => "<li>" + esc(i) + "</li>").join("")}</ul></div></li>`).join(""); }
 
@@ -9911,7 +9929,7 @@ const QUIET = { paint(g, W, H) { const v = palette(); sky(g, W, H, [[0, v.bg], [
 
 const sd = i => ORDER[i] ?? i; // Each picture keeps the seed it was drawn with
 
-return { SCENES, sd, dice };
+return { SCENES, sd, dice, art: { lin, oval, poly, shape, wire, halo, put, fish, bird, gull, fly, rabbit, deer, bat } };
 }
 </script>
 <script>
@@ -9972,17 +9990,51 @@ copied|Code copié|Code copied|Código copiado|Code kopiert|Codice copiato|Códi
 byHand|Code affiché : copie-le à la main|Code shown: copy it by hand|Código a la vista: cópialo a mano|Code angezeigt: bitte von Hand kopieren|Codice mostrato: copialo a mano|Código exibido: copie à mão
 bad|Ce code n'est pas valide|This code is not valid|Este código no es válido|Dieser Code ist ungültig|Questo codice non è valido|Este código não é válido
 good|Progression restaurée|Progress restored|Progreso restaurado|Fortschritt wiederhergestellt|Progressi ripristinati|Progresso restaurado
-close|Fermer|Close|Cerrar|Schließen|Chiudi|Fechar`.split("\n").forEach(l => { const c = l.split("|"); TXT[c[0]] = c.slice(1); });
+close|Fermer|Close|Cerrar|Schließen|Chiudi|Fechar
+deco|Décor de l'accueil|Start screen look|Decorado del inicio|Look des Startbildschirms|Aspetto della schermata|Visual da tela inicial
+decoD|En auto, il change tout seul au fil des fêtes et des saisons. Un décor de fête déjà vu reste à toi.|On auto, it changes by itself with feasts and seasons. A feast look you have seen stays yours.|En auto, cambia solo con las fiestas y las estaciones. Un decorado de fiesta ya visto queda para ti.|Auf Auto wechselt er von selbst mit Festen und Jahreszeiten. Ein gesehener Festlook bleibt dir erhalten.|In auto cambia da solo con le feste e le stagioni. Un aspetto di festa già visto resta tuo.|No automático, muda sozinho com as festas e as estações. Um visual de festa já visto fica com você.
+now|Aujourd'hui : @|Today: @|Hoy: @|Heute: @|Oggi: @|Hoje: @
+off|Sans décor|No decoration|Sin decorado|Ohne Dekor|Senza decoro|Sem decoração
+d-noel|Noël|Christmas|Navidad|Weihnachten|Natale|Natal
+d-an|Nouvel an|New Year|Año Nuevo|Neujahr|Capodanno|Ano-Novo
+d-rois|Épiphanie|Epiphany|Reyes|Dreikönig|Epifania|Dia de Reis
+d-valentin|Saint-Valentin|Valentine's|San Valentín|Valentinstag|San Valentino|Valentim
+d-carnaval|Carnaval|Carnival|Carnaval|Karneval|Carnevale|Carnaval
+d-poisson|1er avril|April Fools|1 de abril|1. April|1º aprile|1º de abril
+d-paques|Pâques|Easter|Pascua|Ostern|Pasqua|Páscoa
+d-muguet|1er mai|May Day|1 de mayo|1. Mai|1º maggio|1º de maio
+d-musique|Fête de la musique|Music Day|Día de la Música|Tag der Musik|Festa della musica|Dia da Música
+d-quatorze|14 juillet|Bastille Day|14 de julio|14. Juli|14 luglio|14 de julho
+d-halloween|Halloween|Halloween|Halloween|Halloween|Halloween|Halloween
+d-printemps|Printemps|Spring|Primavera|Frühling|Primavera|Primavera
+d-ete|Été|Summer|Verano|Sommer|Estate|Verão
+d-automne|Automne|Autumn|Otoño|Herbst|Autunno|Outono
+d-hiver|Hiver|Winter|Invierno|Winter|Inverno|Inverno
+h-noel|Joyeux Noël !|Merry Christmas!|¡Feliz Navidad!|Frohes Fest!|Buon Natale!|Feliz Natal!
+h-an|Bonne année @ !|Happy New Year @!|¡Feliz @!|Frohes neues Jahr @!|Buon @!|Feliz @!
+h-rois|Qui aura la fève ?|Who gets the crown?|¡Felices Reyes!|Wer wird König?|Buona Epifania!|Feliz Dia de Reis!
+h-valentin|Joyeuse Saint-Valentin !|Happy Valentine's!|¡Feliz San Valentín!|Alles Liebe!|Buon San Valentino!|Com amor!
+h-carnaval|C'est carnaval !|It's carnival!|¡Es carnaval!|Karneval!|È carnevale!|É carnaval!
+h-poisson|Poisson d'avril !|April Fools!|¡Inocente!|April, April!|Pesce d'aprile!|Primeiro de abril!
+h-paques|Joyeuses Pâques !|Happy Easter!|¡Felices Pascuas!|Frohe Ostern!|Buona Pasqua!|Feliz Páscoa!
+h-muguet|Un brin de bonheur !|Happy May Day!|¡Feliz 1 de mayo!|Schönen 1. Mai!|Buon 1º maggio!|Feliz 1º de maio!
+h-musique|Vive la musique !|Play it loud!|¡Viva la música!|Musik ab!|Viva la musica!|Viva a música!
+h-quatorze|Bon 14 juillet !|Happy Bastille Day!|¡Feliz 14 de julio!|Schönen 14. Juli!|Buon 14 luglio!|Feliz 14 de julho!
+h-halloween|Bouh ! Tu joues ?|Boo! Want to play?|¡Bu! ¿Juegas?|Buh! Spielst du?|Bu! Giochi?|Bu! Vamos jogar?
+h-printemps|Vive le printemps !|Hello, spring!|¡Hola, primavera!|Hallo, Frühling!|Ciao, primavera!|Olá, primavera!
+h-ete|Vive l'été !|Hello, summer!|¡Hola, verano!|Hallo, Sommer!|Ciao, estate!|Olá, verão!
+h-automne|Vive l'automne !|Hello, autumn!|¡Hola, otoño!|Hallo, Herbst!|Ciao, autunno!|Olá, outono!
+h-hiver|Vive l'hiver !|Hello, winter!|¡Hola, invierno!|Hallo, Winter!|Ciao, inverno!|Olá, inverno!`.split("\n").forEach(l => { const c = l.split("|"); TXT[c[0]] = c.slice(1); });
   const LANGS = ["fr", "en", "es", "de", "it", "pt"];
   const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }, write = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} };
   let on = null, L = 0, P = { set: null, skin: {}, sum: {}, tri: {}, seen: [] };
   const keep = () => write(PKEY, P), num = n => String(n).replace(/\B(?=(\d{3})+$)/g, L === 1 ? "," : [0, 5].includes(L) ? " " : ".");
-  const tx = (k, ...a) => { let i = 0; return TXT[k][L].replace(/[#@]/g, () => a[i++]); };
+  const tx = (k, ...a) => { let i = 0; return TXT[k][L].replace(/[#@]/g, () => a[i++]).replace(/ ([!?:])/g, "\u00a0$1"); };
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
   // Settings that make sense everywhere. The game played last has the last word.
   const COMMON = ["lang", "mv", "av", "sv", "mute", "vib", "anim", "gfx", "big"], pick = s => { const o = {}; for (const k of COMMON) if (s && s[k] !== undefined) o[k] = s[k]; return o; };
   function open1() {
-    P = Object.assign(P, read(PKEY)); P.skin = P.skin || {}; P.sum = P.sum || {}; P.tri = P.tri || {}; P.seen = P.seen || [];
+    P = Object.assign(P, read(PKEY)); P.skin = P.skin || {}; P.sum = P.sum || {}; P.tri = P.tri || {}; P.seen = P.seen || []; P.deco = P.deco || { pick: "", seen: [] }; P.deco.seen = P.deco.seen || [];
     if (P.last) P.set = Object.assign({}, P.set, pick(read(GAMES[P.last].key).set)); else if (!P.set) { const g = IDS.map(g => read(GAMES[g].key)).filter(s => s.set && s.best).sort((a, b) => Object.keys(b.best).length - Object.keys(a.best).length)[0]; P.set = g ? pick(g.set) : {}; }
     const want = P.set.lang, l = LANGS.includes(want) ? want : (navigator.languages || [navigator.language || "fr"]).map(l => String(l).slice(0, 2).toLowerCase()).find(l => LANGS.includes(l)) || "en"; L = LANGS.indexOf(l); keep();
   }
@@ -10006,21 +10058,151 @@ close|Fermer|Close|Cerrar|Schließen|Chiudi|Fechar`.split("\n").forEach(l => { c
   function tri() { if (P.tri.day !== today()) return []; const t = triple(); return [t.left.length ? { t: tx("triNext"), main: true, fn: () => { leave(); next(); } } : { t: tx("triEnd"), main: true, fn: back }]; }
   async function shareTri(sc) { const u = /^http/.test(location.protocol) && /github\.io$/.test(location.hostname) ? location.origin + location.pathname : "https://mikl59184.github.io/NathaZip/", text = tx("triShare", num(sc)) + "\n" + u; if (navigator.share) try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === "AbortError") return; } try { await navigator.clipboard.writeText(text); $("triS").textContent = tx("copied"); } catch (e) {} }
 
+  // ---- Dressing the start screens for the season ----
+  // Every look: its colours, what hangs over the cards, what sits on them, the hat of the logos, what drifts by and who crosses the screen.
+  const EASTER = y => { const a = y % 19, b = (y / 100) | 0, c = y % 100, d = b >> 2, e = b % 4, f = ((b + 8) / 25) | 0, g = ((b - f + 1) / 3) | 0, h = (19 * a + b - d - g + 15) % 30, i = c >> 2, k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = ((a + 11 * h + 22 * l) / 451) | 0, n = h + l - 7 * m + 114; return new Date(y, ((n / 31) | 0) - 1, (n % 31) + 1); };
+  const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n), SOUTH = /^(Australia|Antarctica|Pacific\/Auckland|America\/(Sao_Paulo|Argentina|Buenos_Aires|Santiago|Montevideo|Asuncion|Bahia|Campo_Grande|Cuiaba)|Africa\/(Johannesburg|Maputo|Harare|Windhoek)|Indian\/(Reunion|Mauritius|Antananarivo))/;
+  // For a year: first and last day of each feast. The first that matches wins; the seasons fill the rest.
+  const FEASTS = {
+    an: y => [[y, 0, 1], [y, 0, 2], [y, 11, 30], [y, 11, 31]], rois: y => [[y, 0, 5], [y, 0, 7]], valentin: y => [[y, 1, 12], [y, 1, 14]], carnaval: y => [plus(EASTER(y), -49), plus(EASTER(y), -47)], poisson: y => [[y, 3, 1], [y, 3, 1]], paques: y => [plus(EASTER(y), -2), plus(EASTER(y), 1)],
+    muguet: y => L === 0 && [[y, 4, 1], [y, 4, 1]], musique: y => [[y, 5, 21], [y, 5, 21]], quatorze: y => L === 0 && [[y, 6, 13], [y, 6, 14]], halloween: y => [[y, 9, 25], [y, 9, 31]], noel: y => [[y, 11, 1], [y, 11, 26]] };
+  const SEASONS = ["printemps", "ete", "automne", "hiver"], DECOS = [...Object.keys(FEASTS), ...SEASONS], dt = a => a instanceof Date ? a : new Date(...a);
+  function seasonOf(d) { const n = (d.getMonth() + 1) * 100 + d.getDate(); let i = n < 320 || n >= 1221 ? 3 : n < 621 ? 0 : n < 922 ? 1 : 2, z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {} if (SOUTH.test(z)) i = (i + 2) % 4; return SEASONS[i]; }
+  function decoOf(d) { const day = new Date(d.getFullYear(), d.getMonth(), d.getDate()); for (const k in FEASTS) { const r = FEASTS[k](d.getFullYear()); if (r) for (let i = 0; i < r.length; i += 2) if (day >= dt(r[i]) && day <= dt(r[i + 1])) return k; } return seasonOf(d); }
+  // When a feast comes back
+  function nextOf(k) { const now = plus(new Date(), 0); for (let y = now.getFullYear(); ; y++) { const r = FEASTS[k](y); if (!r) return null; const f = r.filter((e, i) => !(i % 2)).map(dt).filter(d => d > now); if (f.length) return k === "an" ? f[f.length - 1] : f[0]; } }
+  let trial = ""; // A look opened by a link such as #decor-paques, just for a visit
+  function deco() { const now = decoOf(new Date()), p = P.deco || (P.deco = { pick: "", seen: [] }); if (!p.seen.includes(now) && !SEASONS.includes(now)) { p.seen.push(now); keep(); } if (trial) return trial; return p.pick === "off" ? "" : DECOS.includes(p.pick) && free(p.pick) ? p.pick : now; }
+  const free = k => SEASONS.includes(k) || P.deco.seen.includes(k) || k === decoOf(new Date());
+
+  // bg, bg2: the screen; pa, pb: panels and buttons; so: quiet text; ac: accent
+  const LOOK = {
+    noel: { e: "🎄", bg: "#8A1226", bg2: "#3C0814", pa: "#0E5238", pb: "#157350", so: "#FFE3D6", hang: "lights", cap: "snow", hat: "santa", fall: "snow", cross: "sleigh" },
+    an: { e: "🎆", bg: "#141A5C", bg2: "#090B2A", pa: "#2A2A7C", pb: "#3D38A6", so: "#DCDCFF", hang: "stars", cap: "", hat: "party", fall: "confetti", c: ["#FFD84A", "#fff", "#FFE9A8", "#C9B6FF"], fire: ["#FFD84A", "#FF6FA8", "#7CF0E0", "#C39BFF", "#fff"] },
+    rois: { e: "👑", bg: "#3A2590", bg2: "#170E45", pa: "#4C34A8", pb: "#6447CC", so: "#E5DCFF", hang: "stars", cap: "", hat: "crown", fall: "sparks", cross: "comet" },
+    valentin: { e: "💘", bg: "#A8184F", bg2: "#4C0A2C", pa: "#8A1546", pb: "#C52C68", so: "#FFDDE8", hang: "hearts", cap: "", hat: "bow", fall: "hearts" },
+    carnaval: { e: "🎭", bg: "#5A1E9A", bg2: "#1F0A44", pa: "#0D6E56", pb: "#12906F", so: "#EFE0FF", hang: "flags", cs: ["#FFC93C", "#1FB884", "#B44CF0", "#FF5F8F"], cap: "stream", hat: "jester", fall: "confetti", c: ["#FFC93C", "#1FD69A", "#C76BFF", "#FF5F8F", "#5CCDF0"] },
+    poisson: { e: "🐟", bg: "#0C7896", bg2: "#053A58", pa: "#0B5876", pb: "#1183A6", so: "#D4F4FF", hang: "fishes", cap: "", hat: "fish", fall: "bubbles", cross: "fish" },
+    paques: { e: "🐣", bg: "#2E7D4F", bg2: "#123F30", pa: "#1E6244", pb: "#2F8B60", so: "#E2FFDF", hang: "", cap: "eggs", hat: "ears", fall: "petals", c: ["#FFE88A", "#FFC4DC", "#C9E8FF"], cross: "rabbit" },
+    muguet: { e: "🌿", bg: "#1F7A4C", bg2: "#0B3B2A", pa: "#17593B", pb: "#238257", so: "#E0FFE9", hang: "lily", cap: "", hat: "sprig", fall: "petals", c: ["#fff", "#E9FFE8"] },
+    musique: { e: "🎶", bg: "#7A1E8F", bg2: "#270B45", pa: "#51207A", pb: "#7A35AE", so: "#F3DEFF", hang: "lights", cap: "", hat: "phones", fall: "notes" },
+    quatorze: { e: "🎇", bg: "#16307E", bg2: "#070F33", pa: "#23419C", pb: "#B3243A", so: "#E0E8FF", hang: "flags", cs: ["#2F5BE0", "#fff", "#F0344B"], cap: "", hat: "cocarde", fall: "confetti", c: ["#5C84FF", "#fff", "#FF4F64"], fire: ["#5C84FF", "#fff", "#FF4F64"] },
+    halloween: { e: "🎃", bg: "#4A1A6B", bg2: "#150721", pa: "#7A3208", pb: "#B04D10", so: "#FFE0C2", hang: "webs", cap: "pumpkins", hat: "witch", fall: "embers", cross: "bats" },
+    printemps: { e: "🌸", bg: "#2A7F63", bg2: "#0F4038", pa: "#1F6450", pb: "#A83A6E", so: "#DDFBEC", hang: "", cap: "blossom", hat: "flower", fall: "petals", c: ["#FFC9DD", "#FFE1EC", "#fff"], cross: "butterflies" },
+    ete: { e: "🌞", bg: "#0A83AE", bg2: "#074463", pa: "#0A6186", pb: "#C2580C", so: "#DDF6FF", hang: "flags", cs: ["#FF7A4D", "#FFD84A", "#5FE0C8", "#fff"], cap: "", hat: "shades", fall: "sun", cross: "gulls" },
+    automne: { e: "🍂", bg: "#8A3D14", bg2: "#371606", pa: "#6B2F12", pb: "#9A4A17", so: "#FFE6CC", hang: "", cap: "leaves", hat: "leaf", fall: "leaves" },
+    hiver: { e: "❄️", bg: "#1B4F86", bg2: "#0A2142", pa: "#1F4B7C", pb: "#2E6BA6", so: "#D9ECFF", hang: "", cap: "snow", ice: 1, hat: "beanie", fall: "snow" },
+  };
+  let AR = null; const art = () => AR || (AR = nathaScenes()), TA = Math.PI * 2, SI = Math.sin, CO = Math.cos;
+  // The hats, drawn for a logo 56 units wide whose top left corner is at 0,0
+  const HATS = {
+    santa(g, a) { a.shape(g, "#E3233F", "M-9 10C-12-14 8-30 30-22C20-20 24-6 31 6Z"); a.shape(g, "#B5122C", "M30-22C20-20 24-6 31 6L24 7C16-6 16-18 30-22Z"); a.wire(g, "#fff", 11, "M-9 12Q10 0 32 6"); a.oval(g, 32, -21, 7, 7, "#fff"); },
+    party(g, a) { a.poly(g, "#FF5F9E", -8, 14, 5, -28, 28, 4); a.poly(g, "#FFD84A", -3.500, 2, 0, -9, 18, -11, 22, -4); a.oval(g, 5, -28, 6, 6, "#fff"); a.wire(g, "#7CF0E0", 3, "M-8 14Q8 14 28 4"); },
+    crown(g, a) { a.shape(g, "#FFC93C", "M-8 13L-13-13L0-3L8-22L16-6L29-16L27 6Z"); a.wire(g, "#E09A12", 4, "M-8 12L27 6"); for (const [x, y, c] of [[-13, -14, "#FF4F6E"], [8, -23, "#7CF0E0"], [29, -17, "#FF4F6E"]]) a.oval(g, x, y, 3.600, 3.600, c); },
+    bow(g, a) { a.shape(g, "#FF4F82", "M10 0C-4-16-18-14-16 0C-15 12-2 10 10 0C22-14 38-16 36-2C35 11 22 9 10 0Z"); a.shape(g, "#D92B62", "M10 2L0 19L9 15L13 22L18 4Z"); a.oval(g, 10, 0, 6, 6.500, "#FF86AB"); },
+    jester(g, a) { a.shape(g, "#B44CF0", "M-6 12C-10-8-20-10-24 2C-22-22 2-26 10-6Z"); a.shape(g, "#1FB884", "M28 4C28-14 38-18 44-8C40-30 14-28 8-6Z"); a.shape(g, "#FFC93C", "M-6 12C-4-10 4-26 14-32C14-16 26-10 28 4Z"); for (const [x, y] of [[-24, 3], [44, -7], [14, -33]]) a.oval(g, x, y, 4, 4, "#FFE9A8"); a.wire(g, "#5A1E9A", 4.500, "M-6 12L28 4"); },
+    fish(g, a) { a.put(g, 12, 0, 1, a.fish("#FF8A3D", "#fff", 0), -0.35); },
+    ears(g, a) { for (const [x, r] of [[2, -0.32], [20, 0.12]]) { g.save(); g.translate(x, 6); g.rotate(r); a.oval(g, 0, -20, 8, 23, "#fff"); a.oval(g, 0, -18, 4, 16, "#FFB3CC"); g.restore(); } },
+    sprig(g, a) { a.shape(g, "#2FA35A", "M-6 18C-22 0-14-22-2-28C4-10 4 6-2 18Z"); a.wire(g, "#7FD08A", 2, "M-2 16Q4-20 30-22"); for (const [x, y] of [[8, -14], [16, -18], [24, -19], [31, -20]]) { a.shape(g, "#fff", `M${x - 4} ${y + 9}Q${x - 5} ${y} ${x} ${y}Q${x + 5} ${y} ${x + 4} ${y + 9}Q${x + 2} ${y + 7} ${x} ${y + 9}Q${x - 2} ${y + 7} ${x - 4} ${y + 9}Z`); } },
+    phones(g, a) { a.wire(g, "#fff", 5, "M-4 30C-8-14 64-14 60 30"); for (const x of [-5, 61]) { g.fillStyle = "#FF5FC4"; g.beginPath(); g.roundRect(x - 7, 22, 14, 23, 6); g.fill(); } },
+    cocarde(g, a) { a.poly(g, "#2F5BE0", -2, 6, -12, 26, -3, 23, 3, 9); a.poly(g, "#F0344B", 8, 8, 14, 27, 18, 20, 12, 4); for (const [r, c] of [[15, "#F0344B"], [10.500, "#fff"], [6, "#2F5BE0"]]) a.oval(g, 4, 2, r, r, c); },
+    witch(g, a) { a.oval(g, 10, 6, 30, 6, "#1C0B30", -0.2); a.shape(g, "#2B1247", "M-7 9C2-6 0-24 24-36C18-20 24-10 28 2Z"); a.poly(g, "#FF8A1F", -7, 9, -4, 3, 26, -4, 28, 2); g.strokeStyle = "#FFE27A"; g.lineWidth = 2; g.strokeRect(8, -2, 6, 6); },
+    flower(g, a) { for (const [x, y, s, c] of [[22, -1, 0.75, "#fff"], [4, 2, 1.100, "#FF9CC4"]]) { for (let i = 0; i < 5; i++) a.oval(g, x + CO(i * 1.257) * 7 * s, y + SI(i * 1.257) * 7 * s, 5.600 * s, 5.600 * s, c); a.oval(g, x, y, 4 * s, 4 * s, "#FFD84A"); } a.oval(g, -12, 8, 8, 3.600, "#7CDB8A", -0.7); },
+    shades(g, a) { g.save(); g.translate(28, 25); g.rotate(-0.06); a.wire(g, "#fff", 8, "M-30-4H30"); g.fillStyle = "#fff"; for (const x of [-14, 14]) { g.beginPath(); g.roundRect(x - 15.500, -9.500, 31, 22, 9); g.fill(); } a.wire(g, "#14213F", 4, "M-30-4H30"); for (const x of [-14, 14]) { g.fillStyle = "#14213F"; g.beginPath(); g.roundRect(x - 13, -7, 26, 17, 7); g.fill(); g.fillStyle = "#5CCDF0"; g.beginPath(); g.moveTo(x - 7, 7); g.lineTo(x - 2, -4); g.lineTo(x + 2, -4); g.lineTo(x - 3, 7); g.fill(); } g.restore(); },
+    leaf(g, a) { a.put(g, 6, 2, 1.500, g => MAPLE(g, "#F28A1E"), -0.6); a.put(g, 24, -2, 1, g => MAPLE(g, "#D93A1E"), 0.5); },
+    beanie(g, a) { a.shape(g, "#FF6B5E", "M-9 8C-8-20 24-28 31 1Z"); a.wire(g, "#fff", 9, "M-9 10Q10 2 31 3"); a.wire(g, "#fff", 3, "M-5-3Q10-11 28-8"); a.oval(g, 7, -20, 7, 7, "#fff"); },
+  };
+  const MAPLE = (g, c) => { g.fillStyle = c; g.fill(new Path2D("M0-12L3-6L7-8L6-3L12-3L8 1L10 4L3 4L1 5L1 12L-1 12L-1 5L-3 4L-10 4L-8 1L-12-3L-6-3L-7-8L-3-6Z")); }, HEART = (g, c, s) => { g.save(); g.scale(s, s); g.fillStyle = c; g.fill(new Path2D("M0 7C-12-2-8-10-3-9C-1-9 0-7 0-6C0-7 1-9 3-9C8-10 12-2 0 7Z")); g.restore(); };
+  const STAR5 = (g, c, r) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * 0.6283 - 1.5708, q = i % 2 ? r * 0.45 : r; g.lineTo(CO(a) * q, SI(a) * q); } g.closePath(); g.fill(); };
+  // What sits on the upper edge of a card or panel, w wide. Drawn once.
+  const CAPS = {
+    snow(g, w, r, a, o) { let d = "M4 9C2-3 10-5 18-4", x = 18; while (x < w - 26) { const s = 16 + r() * 22; d += `Q${x + s / 2} ${-7 - r() * 3} ${Math.min(w - 18, x + s)} -4`; x += s; } d += `L${w - 18} -4C${w - 8} -5 ${w - 2} -3 ${w - 4} 9`; x = w - 4; while (x > 10) { const s = 8 + r() * 12, q = 3 + r() * (o.ice ? 13 : 9); d += o.ice && r() < 0.5 ? `L${x - s * 0.3} 6L${x - s / 2} ${8 + q}L${x - s * 0.7} 6L${Math.max(4, x - s)} 5` : `Q${x - s / 2} ${5 + q} ${Math.max(4, x - s)} 5`; x -= s; } d += "Z"; g.save(); g.shadowColor = "#0006"; g.shadowBlur = 5; g.shadowOffsetY = 2; a.shape(g, "#fff", d); g.restore(); g.save(); g.clip(new Path2D(d)); g.globalAlpha = 0.5; a.wire(g, "#B9DDF7", 3, `M0 8H${w}`); g.restore(); },
+    leaves(g, w, r, a) { for (let x = 4; x < w; x += 9 + r() * 9) a.put(g, x, 1 + r() * 5 - 3, 0.75 + r() * 0.5, g => MAPLE(g, ["#F28A1E", "#D93A1E", "#FFC23C", "#A8481A"][(r() * 4) | 0]), r() * 6); },
+    blossom(g, w, r, a) { a.wire(g, "#7B4A3A", 3.500, `M0 2Q${w * 0.3} -5 ${w * 0.55} 2T${w} 0`); for (let x = 6; x < w; x += 11 + r() * 17) { const y = r() * 9 - 4, s = 0.55 + r() * 0.45, c = r() < 0.6 ? "#FFB3D0" : "#fff"; if (r() < 0.4) a.oval(g, x + 8, y + 5, 6, 2.800, "#7CDB8A", r() * 2); for (let i = 0; i < 5; i++) a.oval(g, x + CO(i * 1.257) * 6 * s, y + SI(i * 1.257) * 6 * s, 4.800 * s, 4.800 * s, c); a.oval(g, x, y, 3 * s, 3 * s, "#FFC93C"); } },
+    eggs(g, w, r, a) { for (let x = 3; x < w; x += 5) a.wire(g, r() < 0.5 ? "#7CDB6A" : "#4FB85A", 2.400, `M${x} 7Q${x + r() * 6 - 3} 0 ${x + r() * 9 - 4} ${-5 - r() * 5}`); const n = Math.max(2, Math.round(w / 74)), C = [["#FF7FA8", "#fff"], ["#5CCDF0", "#FFE27A"], ["#FFD23A", "#FF7A4D"], ["#B98BF0", "#fff"], ["#7CE0A8", "#FF7FA8"]]; for (let i = 0; i < n; i++) { const x = (i + 0.3 + r() * 0.4) * w / n, [c, e] = C[(r() * 5) | 0]; a.put(g, x, -4, 1, g => { g.save(); g.beginPath(); g.ellipse(0, 0, 8.500, 11, 0, 0, TA); g.clip(); g.fillStyle = c; g.fillRect(-12, -12, 24, 24); if (r() < 0.5) a.wire(g, e, 2.500, "M-10-2L-6 2L-2-2L2 2L6-2L10 2M-10-7H10"); else for (const [u, v] of [[-4, -4], [4, -5], [0, 1], [-5, 5], [5, 4]]) a.oval(g, u, v, 1.900, 1.900, e); a.oval(g, -3.500, -5, 2, 3.500, "#fff7", 0.4); g.restore(); }, r() * 0.7 - 0.35); } for (let x = 5; x < w; x += 9) a.wire(g, "#64CC60", 2.200, `M${x} 8Q${x + 1} 4 ${x + r() * 8 - 4} ${-1 - r() * 3}`); },
+    pumpkins(g, w, r, a) { const n = Math.max(1, Math.round(w / 130)); for (let i = 0; i < n; i++) { const x = (i + 0.35 + r() * 0.4) * w / n, s = 0.75 + r() * 0.25; a.put(g, x, -3, s, g => { a.wire(g, "#4F8A3A", 4, "M0-10Q1-17 6-18"); for (const [u, q, c] of [[-9, 8, "#E8690F"], [9, 8, "#E8690F"], [0, 9, "#FF8420"]]) a.oval(g, u, 0, q, 11, c); a.poly(g, "#FFE76A", -8, -2, -4, -6, -2, -1); a.poly(g, "#FFE76A", 8, -2, 4, -6, 2, -1); a.shape(g, "#FFE76A", "M-9 2L-5 4L-3 2L0 4.500L3 2L5 4L9 2Q0 12-9 2Z"); }); } },
+    stream(g, w, r, a) { const C = ["#FFC93C", "#1FD69A", "#C76BFF", "#FF5F8F"]; for (let i = 0; i < w / 60; i++) { const x = r() * w, c = C[(r() * 4) | 0], l = 16 + r() * 18; let d = `M${x} -3`; for (let y = 0; y < l; y += 6) d += `q${y % 12 ? -9 : 9} 3 0 6`; a.wire(g, c, 2.800, d); } },
+  };
+  // What hangs along a drooping string. It lives: k is the place on the string, t the time.
+  const HANG = {
+    lights: { gap: 24, sag: 8, line: "#12382A", f(g, i, t, a) { const c = ["#FF4F5E", "#FFD23A", "#4FD88A", "#5CB8FF", "#FF8AE0"][i % 5], on = SI(t * 2.600 + i * 2.100) > -0.35; if (on) a.halo(g, 0, 6, 13, c + "99", c + "00"); g.globalAlpha = on ? 1 : 0.45; g.fillStyle = "#2B4B3E"; g.fillRect(-2.200, -1, 4.400, 4); a.oval(g, 0, 7, 3.800, 5.400, c); a.oval(g, -1.200, 5.500, 1, 1.800, "#fffc"); g.globalAlpha = 1; } },
+    stars: { gap: 30, sag: 7, line: "#FFE9A855", f(g, i, t, a) { const s = 0.8 + 0.2 * SI(t * 3 + i * 1.900); if (i % 2) a.oval(g, 0, 7, 3.500 * s, 3.500 * s, "#fff"); else { a.halo(g, 0, 7, 13, "#FFD84A66", "#FFD84A00"); g.translate(0, 8); STAR5(g, "#FFD84A", 7.500 * s); } } },
+    hearts: { gap: 27, sag: 8, line: "#FFD0DF88", f(g, i, t) { g.rotate(SI(t * 1.700 + i) * 0.16); g.translate(0, 9); HEART(g, ["#FF5F8F", "#fff", "#FF9DBE"][i % 3], 0.95); } },
+    flags: { gap: 21, sag: 8, line: "#fff9", f(g, i, t, a, L) { g.transform(1, 0, SI(t * 2.300 + i * 0.8) * 0.16, 1, 0, 0); a.poly(g, L.cs[i % L.cs.length], -9, 0, 9, 0, 0, 16); } },
+    fishes: { gap: 42, sag: 6, line: "#fff8", f(g, i, t, a) { a.wire(g, "#fff8", 1, "M0 0V7"); g.translate(0, 13); g.rotate(SI(t * 1.500 + i * 1.300) * 0.2); g.scale(0.55, 0.55); a.fish(["#FF8A3D", "#FFD84A", "#FF6F9F", "#7CF0D0"][i % 4], "#fff", t * 0.4 + i)(g); } },
+    lily: { gap: 20, sag: 9, line: "#4FB86A", f(g, i, t, a) { g.rotate(SI(t * 1.400 + i * 0.9) * 0.18); a.wire(g, "#4FB86A", 1.500, "M0 0V4"); a.shape(g, "#fff", "M-5 13Q-6 4 0 4Q6 4 5 13Q2.500 10.500 0 13Q-2.500 10.500-5 13Z"); } },
+    webs: { corner: 1 },
+  };
+  const FALL = {
+    snow: { n: 60, make: r => ({ s: 1.300 + r() * 3.200, v: 22 + r() * 34 }), f(g, p, t, a) { a.oval(g, 0, 0, p.s, p.s, "#fff"); }, al: 0.85 },
+    confetti: { n: 38, make: r => ({ s: 0.8 + r() * 0.7, v: 34 + r() * 46, c: (r() * 9) | 0 }), f(g, p, t, a, L) { g.rotate(t * p.v * 0.05 + p.c); g.scale(1, CO(t * 5 + p.x * 40)); g.fillStyle = L.c[p.c % L.c.length]; g.fillRect(-3.500 * p.s, -2.300 * p.s, 7 * p.s, 4.600 * p.s); } },
+    sparks: { n: 34, still: 1, make: r => ({ s: 3 + r() * 5, v: 0 }), f(g, p, t) { const k = Math.max(0, SI(t * 1.500 + p.x * 50)); g.globalAlpha *= k; g.fillStyle = "#FFE9A8"; const s = p.s; g.beginPath(); g.moveTo(0, -s); g.quadraticCurveTo(0, 0, s, 0); g.quadraticCurveTo(0, 0, 0, s); g.quadraticCurveTo(0, 0, -s, 0); g.quadraticCurveTo(0, 0, 0, -s); g.fill(); } },
+    hearts: { n: 20, make: r => ({ s: 0.5 + r() * 0.9, v: -20 - r() * 26, c: (r() * 3) | 0 }), f(g, p, t) { g.rotate(SI(t + p.x * 20) * 0.3); HEART(g, ["#FF7FA8", "#FFD0DF", "#FF4F82"][p.c], p.s); }, al: 0.85 },
+    bubbles: { n: 24, make: r => ({ s: 2 + r() * 6, v: -24 - r() * 30 }), f(g, p) { g.strokeStyle = "#E4FBFF"; g.lineWidth = 1.500; g.beginPath(); g.arc(0, 0, p.s, 0, TA); g.stroke(); }, al: 0.8 },
+    petals: { n: 26, make: r => ({ s: 0.8 + r() * 0.7, v: 20 + r() * 24, c: (r() * 9) | 0 }), f(g, p, t, a, L) { g.rotate(t * 0.9 + p.x * 30); g.scale(1, 0.45 + 0.55 * Math.abs(SI(t * 1.500 + p.x * 20))); a.oval(g, 0, 0, 6 * p.s, 4 * p.s, L.c[p.c % L.c.length]); } },
+    notes: { n: 18, make: r => ({ s: 0.8 + r() * 0.7, v: -26 - r() * 26, c: (r() * 4) | 0 }), f(g, p, t, a) { const c = ["#FFD84A", "#7CF0E0", "#FF8AE0", "#fff"][p.c]; g.rotate(SI(t * 1.500 + p.x * 20) * 0.25); g.scale(p.s, p.s); a.oval(g, -4, 7, 4.500, 3.400, c, -0.4); if (p.c % 2) a.wire(g, c, 2, "M0 6V-9Q8-6 6 1"); else { a.oval(g, 8, 5, 4.500, 3.400, c, -0.4); a.wire(g, c, 2, "M0 6V-9L12-11V4"); } } },
+    embers: { n: 26, make: r => ({ s: 1.200 + r() * 2, v: -16 - r() * 22 }), f(g, p, t, a) { a.oval(g, 0, 0, p.s, p.s, SI(t * 4 + p.x * 30) > 0 ? "#FF9A3D" : "#C66BFF"); }, al: 0.8 },
+    leaves: { n: 22, make: r => ({ s: 0.7 + r() * 0.8, v: 26 + r() * 30, c: (r() * 4) | 0 }), f(g, p, t) { g.rotate(SI(t * 1.200 + p.x * 20) * 1.200 + p.x * 6); g.scale(p.s, p.s * (0.4 + 0.6 * Math.abs(CO(t * 1.300 + p.x * 9)))); MAPLE(g, ["#F28A1E", "#E0451E", "#FFC23C", "#B8541E"][p.c]); } },
+    sun: { n: 0, make: () => ({}), f() {} },
+  };
+  // Who crosses the screen, now and then. x goes from 0 to 1 along the way.
+  const CROSS = {
+    sleigh: { every: 13, takes: 7.500, f(g, W, H, u, t, a) { const x = -230 + u * (W + 460), y = H * 0.34 - SI(u * 3) * H * 0.17; g.translate(x, y); g.rotate(-CO(u * 3) * 0.2); g.scale(0.72, 0.72); for (let i = 0; i < 14; i++) { const s = ((t * 1.300 + i / 14) % 1); g.globalAlpha = (1 - s) * 0.9; g.save(); g.translate(-88 - s * 120, 10 + SI(i * 9) * 14 + s * 26); STAR5(g, i % 2 ? "#FFE27A" : "#fff", 5 * (1 - s) + 1); g.restore(); } g.globalAlpha = 1; a.wire(g, "#FFE27A", 1.500, "M-30-4Q30 6 150-6"); for (let i = 0; i < 3; i++) a.put(g, 40 + i * 46, SI(t * 9 + i * 1.500) * 3, 0.82, g => { a.deer(0)(g); if (i === 2) a.oval(g, 32, -26, 3.500, 3.500, "#FF3B4E"); }); a.shape(g, "#D8203C", "M-84-20C-80 14-66 20-44 20H-20C-6 20 0 6 4-8C-10-2-24-4-34-6H-56C-64-6-70-14-72-24Z"); a.wire(g, "#FFD24A", 4, "M-86 30H4Q18 30 16 18M-66 20V30M-24 20V30"); a.oval(g, -58, -20, 17, 19, "#8A5A34"); a.poly(g, "#FFD24A", -62, -38, -54, -38, -51, -44, -65, -44); a.oval(g, -24, -14, 14, 15, "#E3233F"); a.oval(g, -20, -32, 9, 9, "#FFD9BE"); a.shape(g, "#fff", "M-28-31C-28-14-12-14-10-29C-16-25-22-26-28-31Z"); a.shape(g, "#E3233F", "M-30-35C-30-52-16-52-10-37Z"); a.wire(g, "#fff", 4, "M-30-35L-10-37"); a.oval(g, -34, -46, 4, 4, "#fff"); a.wire(g, "#E3233F", 4, "M-27-44L-34-46"); a.oval(g, -16, -33, 1.300, 1.300, "#111"); } },
+    comet: { every: 10, takes: 4, f(g, W, H, u, t, a) { g.translate(-80 + u * (W + 260), H * 0.08 + u * H * 0.2); g.rotate(0.35); g.fillStyle = a.lin(g, -150, 0, 0, 0, [[0, "#FFE9A800"], [1, "#FFE9A8cc"]]); g.beginPath(); g.moveTo(-150, 0); g.lineTo(0, -9); g.lineTo(0, 9); g.fill(); STAR5(g, "#FFF3C4", 15); } },
+    fish: { every: 9, takes: 8, f(g, W, H, u, t, a) { a.put(g, W + 60 - u * (W + 120), H * 0.5 + SI(u * 9) * 40, 1.500, a.fish("#FF8A3D", "#fff", t), 0, 1); } },
+    rabbit: { every: 9, takes: 7, f(g, W, H, u, t, a) { a.put(g, -40 + u * (W + 80), H - 16, 1, a.rabbit(t)); } },
+    bats: { every: 7, takes: 5, f(g, W, H, u, t, a) { for (let i = 0; i < 5; i++) a.put(g, -60 - i * 34 + u * (W + 300), H * (0.18 + i * 0.05) + SI(u * 8 + i) * 26, 0.7 + (i % 3) * 0.2, a.bat("#12061F", t + i)); } },
+    butterflies: { every: 9, takes: 9, f(g, W, H, u, t, a) { for (const [i, p, q] of [[0, "#FFB03B", "#FFE27A"], [1, "#7FC8FF", "#fff"]]) a.put(g, (i ? W + 40 - u * (W + 80) : -40 + u * (W + 80)), H * (0.3 + i * 0.3) + SI(u * 12 + i) * 34, 0.95, a.fly(p, q, t + i), 0.3); } },
+    gulls: { every: 9, takes: 9, f(g, W, H, u, t, a) { for (let i = 0; i < 3; i++) a.put(g, -40 - i * 36 + u * (W + 150), H * 0.13 + i * 15 + SI(u * 7 + i) * 12, 0.95, a.gull("#fff", 4, t * 4 + i)); } },
+  };
+  function fireworks(W, H, cs) { let L = [], last = 0, wait = 0.3; return (g, t) => { const d = Math.min(0.06, last ? t - last : 0.03); last = t; if ((wait -= d) < 0) { wait = 0.5 + Math.random() * 1.100; L.push({ x: W * (0.1 + Math.random() * 0.8), y: H * (0.08 + Math.random() * 0.5), t: 0, c: cs[(Math.random() * cs.length) | 0], r: 46 + Math.random() * 58, n: 26, k: Math.random() * 3 }); } g.lineCap = "round"; for (const f of L) { f.t += d; const u = f.t; if (u < 0.45) { g.globalAlpha = 0.9; g.strokeStyle = "#FFF3C4"; g.lineWidth = 2; const y = f.y + (H - f.y) * (1 - u / 0.45) ** 2; g.beginPath(); g.moveTo(f.x, y); g.lineTo(f.x, y + 20); g.stroke(); continue; } const v = Math.min(1, (u - 0.45) / 1.300), e = 1 - (1 - v) ** 3; g.globalAlpha = (1 - v) * 0.95; g.strokeStyle = f.c; g.lineWidth = 2.600; g.beginPath(); for (let i = 0; i < f.n; i++) { const a = f.k + i * TA / f.n, q = f.r * (i % 2 ? 1 : 0.62); g.moveTo(f.x + CO(a) * q * e * 0.86, f.y + SI(a) * q * e * 0.86 + v * v * 20); g.lineTo(f.x + CO(a) * q * e, f.y + SI(a) * q * e + v * v * 24); } g.stroke(); } L = L.filter(f => f.t < 1.750); g.globalAlpha = 1; }; }
+
+  // Puts a look on a screen. rects(): the edges to dress and the logos to hat, in the coordinates of the canvas.
+  function dress(cv, look, size, rects, gone, calm, few) {
+    const a = art().art, Lk = LOOK[look], q = Math.min(devicePixelRatio || 1, 2), r = art().dice(77), F = FALL[Lk.fall], pts = Array.from({ length: Math.round(F.n * (few || 1)) }, () => ({ x: r(), y: r(), w: r() * 6, ...F.make(r) })), hang = HANG[Lk.hang];
+    let W = 0, H = 0, key = "", back = null, R0 = null, fw = null, last = 0, done = false; const g = cv.getContext("2d");
+    const still = () => { back = document.createElement("canvas"); back.width = cv.width; back.height = cv.height; const x = back.getContext("2d"), r = art().dice(33); x.scale(q, q); if (Lk.fall === "sun") { a.halo(x, W * 0.93, 8, Math.min(W, 420) * 0.62, "rgba(255,226,120,.85)", "rgba(255,190,80,0)"); }
+      for (const e of R0.edges) { x.save(); x.translate(e.x, e.y); if (CAPS[Lk.cap]) CAPS[Lk.cap](x, e.w, r, a, Lk); if (hang && hang.corner && e.h > 90) { x.strokeStyle = "#ffffffb0"; x.lineWidth = 1.100; const s = Math.min(58, e.w * 0.26); for (const m of [1, -1]) { if (m < 0 && r() < 0.4) continue; x.save(); if (m < 0) { x.translate(e.w, 0); x.scale(-1, 1); } x.beginPath(); for (let i = 0; i < 5; i++) { const b = i * 0.3927; x.moveTo(0, 0); x.lineTo(CO(b) * s, SI(b) * s); } for (let j = 1; j < 5; j++) for (let i = 0; i < 4; i++) { const b = i * 0.3927, c = b + 0.3927, m = b + 0.196, l = s * j / 4.300; x.moveTo(CO(b) * l, SI(b) * l); x.quadraticCurveTo(CO(m) * l * 0.82, SI(m) * l * 0.82, CO(c) * l, SI(c) * l); } x.stroke(); x.restore(); } } x.restore(); }
+      for (const h of R0.hats) { x.save(); x.translate(h.x, h.y); x.scale(h.w / 56, h.w / 56); x.shadowColor = "#0007"; x.shadowBlur = 4; x.shadowOffsetY = 1; HATS[Lk.hat](x, a); x.restore(); } };
+    const paint = t => { g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, W, H); if (back) g.drawImage(back, 0, 0, W, H); if (fw && !calm) fw(g, t);
+      if (hang && hang.f) for (const e of R0.edges) { const n = Math.max(2, Math.round(e.w / hang.gap)), bows = Math.max(1, Math.round(e.w / 175)), y = u => { const v = (u * bows) % 1; return e.y + 2 + hang.sag * 4 * v * (1 - v); }; g.strokeStyle = hang.line; g.lineWidth = 1.800; g.beginPath(); for (let i = 0; i <= 40; i++) g.lineTo(e.x + 6 + (e.w - 12) * i / 40, y(Math.min(0.99999, i / 40))); g.stroke(); for (let i = 0; i < n; i++) { const u = (i + 0.5) / n; g.save(); g.translate(e.x + 6 + (e.w - 12) * u, y(u)); hang.f(g, i, t, a, Lk); g.restore(); } }
+      const al = F.al || 1; for (const p of pts) { const yy = F.still ? p.y * H : (((p.y * (H + 40) + t * p.v) % (H + 40)) + H + 40) % (H + 40) - 20; g.save(); g.globalAlpha = al; g.translate(p.x * W + SI(t * 0.8 + p.w) * 18, yy); F.f(g, p, t, a, Lk); g.restore(); } g.globalAlpha = 1;
+      const C = CROSS[Lk.cross]; if (C && !calm) { const u = ((t + C.every - 2.500) % (C.every + C.takes) - C.every) / C.takes; if (u > 0) { const b = R0.view ? R0.view() : [0, H]; g.save(); g.translate(0, b[0]); C.f(g, W, b[1], u, t, a); g.restore(); } } };
+    const loop = now => { if (gone()) return cv.remove(); requestAnimationFrame(loop); if (document.hidden || now - last < 30 || !rects.on()) return; const z = size(); if (!z[0]) return; const n = rects(), k = JSON.stringify([z, n.edges, n.hats]); if (k !== key) { key = k; [W, H] = z; R0 = n; cv.width = W * q; cv.height = H * q; cv.style.width = W + "px"; cv.style.height = H + "px"; still(); fw = Lk.fire ? fireworks(W, H, Lk.fire) : null; done = false; } else if (calm && done) return; last = now; paint(calm ? 9 : now / 1000); done = true; };
+    requestAnimationFrame(loop);
+  }
+  const calmNow = () => matchMedia("(prefers-reduced-motion: reduce)").matches || P.set.anim === false;
+  let worn = null; // The look that the common start screen wears
+  function wear() {
+    const h = $("hub"), k = deco(); if (worn === k) return; worn = k; const old = $("deco"); if (old) old.remove(); for (const [v, n] of [["--hb", "bg"], ["--hb2", "bg2"], ["--hp", "pa"], ["--hq", "pb"], ["--hs", "so"]]) k ? h.style.setProperty(v, LOOK[k][n]) : h.style.removeProperty(v); const tc = document.querySelector("meta[name=theme-color]"); h.classList.toggle("worn", !!k); if (tc) tc.content = k ? LOOK[k].bg : "#0E2038"; if (!k) return;
+    const cv = document.createElement("canvas"); cv.id = "deco"; cv.setAttribute("aria-hidden", "true"); h.append(cv); const at = e => { const b = e.getBoundingClientRect(), o = h.getBoundingClientRect(); return { x: Math.round(b.left - o.left), y: Math.round(b.top - o.top + h.scrollTop), w: Math.round(b.width), h: Math.round(b.height) }; };
+    const rects = () => ({ edges: [...h.querySelectorAll("#tri,.game")].map(at), hats: [...h.querySelectorAll(".game .lg")].map(at), view: () => [h.scrollTop, h.clientHeight] }); rects.on = () => !$("prof").classList.contains("show");
+    dress(cv, k, () => { cv.style.height = "0"; const z = [h.clientWidth, h.scrollHeight]; cv.style.height = z[1] + "px"; return z; }, rects, () => !cv.isConnected || !!on, calmNow());
+  }
+  // The start screen of each game: its world stays, the season comes over it
+  function wearHome() {
+    const k = deco(), h = $("home"); if (!k || !h) return; const cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true"); cv.style.cssText = "position:fixed;left:0;top:0;pointer-events:none;z-index:3"; h.append(cv);
+    const rects = () => { const b = h.querySelector(".brand svg").getBoundingClientRect(); return { edges: [{ x: -8, y: 0, w: innerWidth + 16, h: 0 }], hats: [{ x: Math.round(b.left + b.width * 0.04), y: Math.round(b.top + b.height * 0.06), w: Math.round(b.width) }] }; }; rects.on = () => h.classList.contains("show");
+    dress(cv, k, () => [innerWidth, innerHeight], rects, () => !cv.isConnected, calmNow(), 0.7);
+  }
   // ---- The screen ----
   function draw() {
     const s = sums(), t = triple(), h = $("hub"); document.documentElement.lang = LANGS[L]; h.querySelectorAll("[data-t]").forEach(e => { e.textContent = tx(e.dataset.t); });
     for (const g of IDS) $("hubL-" + g).textContent = s[g].n ? tx("level", s[g].lv) : ""; $("profS").textContent = "★ " + num(s.all); $("profX").setAttribute("aria-label", tx("close")); $("pCode").setAttribute("aria-label", tx("save")); $("pLang").setAttribute("aria-label", tx("lang")); $("pLang").options[0].textContent = tx("device"); $("pLang").value = LANGS.includes(P.set.lang) ? P.set.lang : "auto";
     $("triS").textContent = t.left.length === IDS.length ? tx("tri0") : t.left.length ? tx("tri1", num(t.sc), t.left.length) : tx("tri3", num(t.sc)); [...$("tri").querySelectorAll("i svg")].forEach((e, i) => e.classList.toggle("ok", !t.left.includes(IDS[i])));
+    wear(); if (worn) h.querySelector("header p").textContent = tx("h-" + worn, new Date().getFullYear() + (new Date().getMonth() > 5 ? 1 : 0));
     $("profB").classList.toggle("new", [...HEROES, ...TRAILS].some(r => has(r, s) && !P.seen.includes(r[0])));
   }
   function drawProfile() {
     const s = sums(), k = P.skin; $("pSum").innerHTML = `<div><b>★ ${num(s.all)}</b><small>${tx("stars")}</small></div>` + IDS.map(g => `<div><b>★ ${num(s[g].st)}</b><small>${GAMES[g].title.slice(6)}</small></div>`).join("");
     const cell = (id, pic, r, cur) => { const [a, b, t, g] = r ? r[2](s) : [1, 1], ok = a >= b; return `<button data-v="${id}" aria-pressed="${(cur || "") === id}"${ok ? "" : " disabled"}><em>${pic}</em>${tx(id || "auto")}<small>${!id ? tx("autoD") : ok ? "" : tx(t, b, g)}${ok ? "" : `<br>${num(Math.min(a, b))} / ${num(b)}`}</small></button>`; };
     $("pLead").innerHTML = cell("", "🌍", null, k.lead) + HEROES.map(r => cell(r[0], r[1], r, k.lead)).join(""); $("pTrail").innerHTML = cell("", "🌍", null, k.trail) + TRAILS.map(r => cell(r[0], `<span style="background:${r[1]}"></span>`, r, k.trail)).join("");
+    const pick = P.deco.pick, now = decoOf(new Date()), look = id => { const ok = !id || id === "off" || free(id), n = ok ? null : nextOf(id); if (!ok && !n) return ""; return `<button data-v="${id}" aria-pressed="${pick === id}"${ok ? "" : " disabled"}><em>${id === "off" ? "🚫" : id ? LOOK[id].e : "📅"}</em>${id === "off" ? tx("off") : id ? tx("d-" + id) : tx("auto")}<small>${!id ? tx("now", tx("d-" + now)) : ok ? "" : n.toLocaleDateString(LANGS[L], { day: "numeric", month: "long" })}</small></button>`; };
+    $("pDeco").innerHTML = ["", "off", ...SEASONS, ...["noel", "an", "rois", "valentin", "carnaval", "paques", "poisson", "muguet", "musique", "quatorze", "halloween"]].map(look).join("");
   }
   const say = k => { $("pMsg").textContent = tx(k); };
   const b64 = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))), un64 = s => JSON.parse(decodeURIComponent(escape(atob(s))));
-  const code = () => "NATHA1:" + b64({ p: { set: P.set, skin: P.skin, sum: P.sum, tri: P.tri }, s: Object.fromEntries(IDS.map(g => [g, read(GAMES[g].key)])) });
+  const code = () => "NATHA1:" + b64({ p: { set: P.set, skin: P.skin, sum: P.sum, tri: P.tri, deco: P.deco }, s: Object.fromEntries(IDS.map(g => [g, read(GAMES[g].key)])) });
   function restore(raw) { // The shared code, or that of a single game
     raw = raw.replace(/\s/g, ""); try {
       if (raw.startsWith("NATHA1:")) { const d = un64(raw.slice(7)); if (!d.s) return false; for (const g of IDS) if (d.s[g] && d.s[g].best) write(GAMES[g].key, d.s[g]); P = Object.assign({ seen: [] }, d.p, { last: null }); keep(); return true; }
@@ -10033,6 +10215,7 @@ close|Fermer|Close|Cerrar|Schließen|Chiudi|Fechar`.split("\n").forEach(l => { c
     const shut = () => { $("prof").classList.remove("show"); draw(); }; $("profX").onclick = () => { if (history.state && history.state.prof) history.back(); else shut(); }; addEventListener("popstate", () => { if (!on && $("prof").classList.contains("show")) shut(); });
     addEventListener("keydown", e => { if (!on && e.key === "Escape" && $("prof").classList.contains("show")) $("profX").click(); });
     $("pLead").onclick = $("pTrail").onclick = e => { const b = e.target.closest("[data-v]"); if (!b || b.disabled) return; P.skin[b.parentNode.id === "pLead" ? "lead" : "trail"] = b.dataset.v; keep(); drawProfile(); };
+    $("pDeco").onclick = e => { const b = e.target.closest("[data-v]"); if (!b || b.disabled) return; trial = ""; P.deco.pick = b.dataset.v; keep(); draw(); drawProfile(); };
     $("pLang").onchange = () => { P.set.lang = $("pLang").value; P.last = null; keep(); open1(); draw(); drawProfile(); };
     $("pCopy").onclick = () => { $("pCode").value = code(); $("pCode").select(); try { navigator.clipboard.writeText($("pCode").value).then(() => say("copied"), () => say("byHand")); } catch (e) { say("byHand"); } };
     let sure = 0; $("pLoad").onclick = () => { const raw = $("pCode").value.trim(); if (!raw) return say("bad"); const b = $("pLoad"); if (Date.now() - sure > 4000) { sure = Date.now(); b.textContent = tx("sure"); b.classList.add("hot"); setTimeout(() => { if (Date.now() - sure >= 3900) { b.textContent = tx("load"); b.classList.remove("hot"); } }, 4000); return; } sure = 0; b.classList.remove("hot"); if (!restore(raw)) { b.textContent = tx("load"); return say("bad"); } open1(); draw(); drawProfile(); say("good"); };
@@ -10080,7 +10263,7 @@ close|Fermer|Close|Cerrar|Schließen|Chiudi|Fechar`.split("\n").forEach(l => { c
     if (on) return; on = g; const go = P.tri.go === g; P.last = g; delete P.tri.go; if (!go) delete P.tri.day; keep(); const s = read(GAMES[g].key); s.set = Object.assign({}, s.set, P.set); delete s.set.flat; write(GAMES[g].key, s); $("hub").remove(); document.title = GAMES[g].title;
     // One step of history, so that the back button of a phone returns here instead of leaving.
     try { const st = { natha: 1, hub: 1 }, bare = location.pathname + location.search, to = bare + (/^#(trace|glisse|rebond|ville)$/.test(location.hash) ? "" : location.hash); if (history.state && history.state.hub) history.replaceState(st, "", to); else { history.replaceState(null, "", bare); history.pushState(st, "", to); } } catch (e) {}
-    document.body.append($("page-" + g).content.cloneNode(true)); GAMES[g].run(); if (go) document.querySelector("[data-m=daily]").click();
+    document.body.append($("page-" + g).content.cloneNode(true)); GAMES[g].run(); wearHome(); if (go) document.querySelector("[data-m=daily]").click();
   }
   let leave = () => { try { if (location.hash) history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {} };
   // Coming back starts the page afresh: nothing of a game (music, timers, 3D) can linger.
@@ -10089,7 +10272,7 @@ close|Fermer|Close|Cerrar|Schließen|Chiudi|Fechar`.split("\n").forEach(l => { c
   addEventListener("hashchange", () => { const g = asked(); if (!g) return; if (!on) play(g); else if (g !== on) location.reload(); });
   const me = { kept: null, back, play, skin, tri, report(g, st) { P.sum[g] = { st }; keep(); } };
   // A new version of the page keeps the game in progress. Opened by a duel link, it goes straight to that game.
-  me.begin = d => { open1(); if (d && GAMES[d.g]) { me.kept = d; return play(d.g); } const g = asked(); if (g) return play(g); if (P.tri.go && P.tri.day === today()) return play(P.tri.go); wire(); draw(); living(); };
+  me.begin = d => { open1(); const w = (location.hash.match(/^#decor-(\w+)$/) || [])[1]; if (DECOS.includes(w)) trial = w; if (d && GAMES[d.g]) { me.kept = d; return play(d.g); } const g = asked(); if (g) return play(g); if (P.tri.go && P.tri.day === today()) return play(P.tri.go); wire(); draw(); living(); };
   return me;
 })();
 window.claude?.hot?.ready ? window.claude.hot.ready(Hub.begin) : Hub.begin(window.claude?.hot?.data);
