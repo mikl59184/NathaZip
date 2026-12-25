@@ -10269,6 +10269,8 @@ h-hiver|Vive l'hiver !|Hello, winter!|¡Hola, invierno!|Hallo, Winter!|Ciao, inv
   // Coming back starts the page afresh: nothing of a game (music, timers, 3D) can linger.
   function back() { leave(); location.reload(); }
   const asked = () => { const h = location.hash; return /^#(duel-|trace$)/.test(h) ? "trace" : /^#glisse/.test(h) ? "glisse" : /^#rebond/.test(h) ? "rebond" : /^#ville/.test(h) ? "ville" : null; };
+  // On Android, the first tap of a visit takes the whole screen. The back gesture leaves it, and it stays left until the page opens again.
+  if (/Android/i.test(navigator.userAgent) && document.fullscreenEnabled) { const wide = e => { if (e.target.closest && e.target.closest("a[href],input,textarea,select")) return; removeEventListener("click", wide, true); if (document.fullscreenElement || matchMedia("(display-mode: standalone)").matches) return; try { const p = document.documentElement.requestFullscreen({ navigationUI: "hide" }); if (p) p.catch(() => {}); } catch (x) {} }; addEventListener("click", wide, true); }
   addEventListener("hashchange", () => { const g = asked(); if (!g) return; if (!on) play(g); else if (g !== on) location.reload(); });
   const me = { kept: null, back, play, skin, tri, report(g, st) { P.sum[g] = { st }; keep(); } };
   // A new version of the page keeps the game in progress. Opened by a duel link, it goes straight to that game.
