@@ -171,7 +171,7 @@ const ENIGMES = {
   e5: {
     nom: 'Quatre litres pile', pts: 40, lieu: 2, type: 'cruches',
     avant: [
-      ['T', '', 'Ah, madame Augustine ! Vous tombez bien. Je dois servir quatre litres de bière aux porteurs. Quatre, pas un de plus.'],
+      ['T', '', 'Madame Augustine, vous pouvez m’aider ? Je dois servir quatre litres de bière aux porteurs. Quatre, pas un de plus.'],
       ['B', 'j', 'Et tu n’as pas de mesure ?'],
       ['T', '', 'J’ai un tonnelet de huit, une cruche de cinq et une de trois. Et de grosses mains.']
     ],
@@ -200,7 +200,7 @@ const ENIGMES = {
       ['A', 'p', 'Cent dix kilos en tout. Alors explique-moi ces traces, Tijl. Les pavés en gémissent encore.'],
       ['T', '', 'Les pavés sont… mous. À cause de la pluie.'],
       ['B', 'c', 'Des pavés mous ?'],
-      ['A', 's', 'Merci, Tijl. Nous allons suivre ces pavés mous jusqu’au canal.']
+      ['A', 's', 'Curieux. Ces pavés mous mènent tout droit au canal. Il faudra que nous allions y jeter un œil.']
     ],
     note: 'Le géant d’osier pèse 110 kilos. Les traces de son chariot, elles, sont celles d’une charge énorme.'
   },
@@ -215,8 +215,8 @@ const ENIGMES = {
     indices: ['La grande barque verticale bloque la sortie. Elle doit descendre tout en bas, ou presque.', 'Il faut donc lui faire de la place : pousse vers la gauche la longue barque du bas.', 'Pour tout débloquer, décale vers la droite les deux petites barques du haut, puis monte la grande verticale tout en haut. La voie du milieu se libère.'],
     expl: 'La péniche est libre. Et en manœuvrant, on a bien vu sa ligne de flottaison.',
     apres: [
-      ['B', 'c', 'Elle est drôlement enfoncée dans l’eau. Pourtant Cornil dit qu’elle est vide !'],
-      ['A', 's', 'Vide, oui. Vide d’au moins huit cents kilos.']
+      ['B', 'c', 'Elle est drôlement enfoncée dans l’eau. Pourtant, je ne vois aucune marchandise à bord !'],
+      ['A', 's', 'Aucune qui se montre. Moi, je dirais qu’il y en a pour huit cents kilos.']
     ],
     note: 'La péniche de Cornil est bien trop basse sur l’eau pour un bateau vide. Et la grue peut lever une tonne.'
   },
@@ -235,7 +235,7 @@ const ENIGMES = {
       ['B', 'j', 'Une clé ! C’est la clé du beffroi !'],
       ['A', 'p', 'Qui te l’a confiée, Cornil ?'],
       ['C', '', 'Quelqu’un de bien. Il a dit : « Quand elle viendra, donne-la-lui. Elle comprendra là-haut. »'],
-      ['A', 'i', 'Alors montons.']
+      ['A', 'i', 'Alors c’est là-haut que tout se jouera.']
     ],
     note: 'Quelqu’un a laissé la clé du beffroi pour Augustine. Ce quelqu’un voulait qu’elle comprenne.'
   },
